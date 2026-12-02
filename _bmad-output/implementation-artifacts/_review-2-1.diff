@@ -1,7 +1,7 @@
-﻿diff --git a/_bmad-output/implementation-artifacts/sprint-status.yaml b/_bmad-output/implementation-artifacts/sprint-status.yaml
+﻿diff --git a/_bmad-output/initiative-pml/archive-v6/sprint-status.yaml b/_bmad-output/initiative-pml/archive-v6/sprint-status.yaml
 index 337de93..9a5e239 100644
---- a/_bmad-output/implementation-artifacts/sprint-status.yaml
-+++ b/_bmad-output/implementation-artifacts/sprint-status.yaml
+--- a/_bmad-output/initiative-pml/archive-v6/sprint-status.yaml
++++ b/_bmad-output/initiative-pml/archive-v6/sprint-status.yaml
 @@ -53,8 +53,8 @@ development_status:
    epic-1-retrospective: optional
  
@@ -768,7 +768,7 @@ index 0000000..7f2e747
 +- src/shared/ui/StatusBadge.tsx (type now imported from schemas; `banned` collision warned in place)
 +- src/shared/ui/ProvenanceLabel.tsx (type now imported from schemas)
 +- src/shared/ui/trustComponents.test.tsx (UI-tracks-canonical-vocabulary cases)
-+- _bmad-output/implementation-artifacts/sprint-status.yaml (status transitions)
++- _bmad-output/initiative-pml/archive-v6/sprint-status.yaml (status transitions)
 +- _bmad-output/implementation-artifacts/2-1-f1-data-model-apis-case-law-seed.md (this file)
 diff --git a/migrations/0001_f1_core.sql b/migrations/0001_f1_core.sql
 new file mode 100644

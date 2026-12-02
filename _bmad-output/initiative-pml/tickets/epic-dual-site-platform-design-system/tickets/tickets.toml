@@ -1,0 +1,64 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Scaffold Cloudflare Agents Starter"
+description = "the repo initialized from the Cloudflare Agents Starter"
+verify = "the app runs locally via the starter’s `npm run dev` / Wrangler flow"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-scaffold-cloudflare-agents-starter"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Design Tokens & Core Trust Components"
+description = "Classical + PML design tokens and trust components available in the app"
+verify = "tokens for color, type (Cormorant Garamond / Lora), spacing, radius, and shadows are usable as CSS variables"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-2-design-tokens-core-trust-components"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Dual-Site Shells & Trust Chrome"
+description = "distinct apex, `ops.`, and admin shells with shared trust chrome and cross-links"
+verify = "I see TopBar + TrustBar with brand, positioning line (*Built by AI, governed and approved by a human; corrections welcome.*), not-legal-advice warn affordance, last-updated placeholder, and links to `ops.` and the public repo"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-3-dual-site-shells-trust-chrome"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Admin Access Protection"
+description = "`/admin` and mutating gate APIs protected by Cloudflare Access"
+verify = "they are challenged / denied by Cloudflare Access (or local Access-dev equivalent)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-4-admin-access-protection"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Deploy Pipeline & Environments"
+description = "CI/CD, three environments, and the real custom domains wired"
+verify = "a push to the production branch builds and deploys automatically"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-5-deploy-pipeline-environments"
+refine = true

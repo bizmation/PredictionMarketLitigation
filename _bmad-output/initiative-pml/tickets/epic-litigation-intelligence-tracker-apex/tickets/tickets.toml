@@ -1,0 +1,129 @@
+[[entry]]
+id = 1
+type = "story"
+title = "F1 Data Model, APIs & Case-Law Seed"
+description = "approved litigation entities loaded from a real store with seed content"
+verify = "a seed script/migration loads illustrative data from the case-law surveys (realistic captions/states; not claiming production freshness until pipeline exists)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-f1-data-model-apis-case-law-seed"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Apex Orientation Chrome"
+description = "credibility, masthead, KPI, and executive-brief sections at the top of the apex page"
+verify = "I see section order starting with trust chrome → credibility strip (numbered claims + founder card/plate portrait + repo link) → masthead (H1, bottom line, CTAs, meta, “Latest developments” feed) → KPI row (matters tracked, states, appeals pending, changed in 30 days) → executive summary brief"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-2-apex-orientation-chrome"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Circuit-Split Heat Map"
+description = "an interactive circuit-split heat map with a circuit index"
+verify = "a real US state TopoJSON map (us-atlas states-10m via d3/topojson, pinned SRI) renders postures with the five-step ramp; untracked states use near-white + dashed hairline"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-3-circuit-split-heat-map"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "State Status Board (Synced with Map)"
+description = "a filterable/sortable state board with a detail panel synced to the heat map"
+verify = "a table shows state, circuit, status badge, posture, controlling case + citation, updated (+ “updated” badge when within the configured recent window)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-4-state-status-board-synced-with-map"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Case List, Detail & Rich Filters"
+description = "to browse and filter case records with docket detail"
+verify = "a list + detail layout shows caption (italic), posture, forum, party role, lifecycle (active/resolved visual weight)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-5-case-list-detail-rich-filters"
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Issue Map Synced to Cases"
+description = "interactive issue-taxonomy visualizations that filter the case record"
+verify = "four token-themed ECharts views render: issue × posture matrix, emergence timeline, frequency strip, sunburst (FR42, UX-DR14)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-6-issue-map-synced-to-cases"
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Entity Ledger"
+description = "a per-platform footprint ledger"
+verify = "each tracked platform (e.g. Kalshi, Polymarket US, Robinhood Derivatives, NADEX/Crypto.com, Coinbase) shows role and matter list (FR41)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-7-entity-ledger"
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "Qualitative Cert Signal"
+description = "a clearly labeled qualitative cert-likelihood signal with named factors"
+verify = "I see a qualitative reading on a 5-segment scale (Remote · Low · Elevated · Likely · Near-certain) with explicit “not a probability / not market-derived” caveat (FR4, UX-DR12)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-8-qualitative-cert-signal"
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "Reader Cert Poll & Tally API"
+description = "to cast an unscientific cert poll (thumbs + OT term) and see results after voting"
+verify = "my vote is recorded via a durable tally API backed by a D1 `poll_votes` (or equivalent) table added by migration in this story (not localStorage-only in production)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-9-reader-cert-poll-tally-api"
+refine = true
+
+[[entry]]
+id = 10
+type = "story"
+title = "Trust Furniture, Donations & ops. Handoff"
+description = "persistent trust, correction entry, donations, and a clear path to `ops.`"
+verify = "F1 surfaces show not-legal-advice disclaimer, AI-built/governed disclosure, visible last-updated, Powered by Bizmation (or equivalent), and provenance where published (FR36)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-10-trust-furniture-donations-ops-handoff"
+refine = true

@@ -1,0 +1,103 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Interactive Nine-Layer Explainer"
+description = "an interactive Core/Mantle/Crust nine-layer diagram on `ops.`"
+verify = "all nine layers are explorable via keyboard-accessible interaction (FR31, UX-DR18)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-1-interactive-nine-layer-explainer"
+refine = false
+
+[[entry]]
+id = 2
+type = "story"
+title = "Explainer Live Status Hooks"
+description = "live hooks into gateway/budget, Approval Gate mode, and latest Run health"
+verify = "at least gateway/budget, Approval Gate mode, and latest Run health are reachable (FR32)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-2-explainer-live-status-hooks"
+refine = false
+
+[[entry]]
+id = 3
+type = "story"
+title = "Build Journal List & Posts on ops."
+description = "a milestone journal on `ops.` in Patrick’s voice with series navigation"
+verify = "posts list by series type: layer (L1→L9) / fault-line / bookend (FR35, UX-DR19)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-3-build-journal-list-posts-on-ops"
+refine = false
+
+[[entry]]
+id = 4
+type = "story"
+title = "Evidence-Linked Journal Posts"
+description = "posts to attach or link the Run Evidence that motivated them"
+verify = "I can navigate post ↔ Evidence without leaving `ops.` (FR34)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-4-evidence-linked-journal-posts"
+refine = false
+
+[[entry]]
+id = 5
+type = "story"
+title = "Correction & Feedback Form (Queued)"
+description = "to submit a correction or feedback and receive a tracking ID"
+verify = "a durable **pending submission** is stored in a D1 `submissions` (or equivalent) table added by migration in this story (not a GitHub issue yet) (FR37, FR45)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-5-correction-feedback-form-queued"
+refine = false
+
+[[entry]]
+id = 6
+type = "story"
+title = "Admin Feedback Moderation → GitHub Issue"
+description = "to approve or reject queued feedback before any GitHub issue is created"
+verify = "I can approve or reject each submission (keyboard-accessible) (UX-DR25, FR45)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-6-admin-feedback-moderation-github-issue"
+refine = false
+
+[[entry]]
+id = 7
+type = "story"
+title = "Trust Closure — Donations, Repo & Cross-Links"
+description = "donations, repo, and consistent trust/cross-links polished across apex and `ops.`"
+verify = "donations link is present at launch (FR39)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-7-trust-closure-donations-repo-cross-links"
+refine = false
+
+[[entry]]
+id = 8
+type = "story"
+title = "Admin approver control help"
+description = "every control on the admin approver flow to say what it does, whether it makes a paid model call, whether the result is public, and whether I can undo it, and I want approve and reject to name the Draft I am deciding"
+verify = "I can read plain-language help for that control, both on hover and on keyboard focus, stating (a) what it does, (b) whether it makes a paid model call, (c) whether the result is public, and (d) whether it can be undone"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-8-admin-approver-control-help"
+refine = false

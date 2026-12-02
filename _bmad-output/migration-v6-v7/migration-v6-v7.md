@@ -1,7 +1,7 @@
 ---
 type: migration
 title: "Move v6 planning and implementation artifacts into the v7 initiative layout"
-status: draft
+status: done
 created: 2026-12-01
 ---
 
@@ -41,23 +41,23 @@ The planning folder `_bmad-output/planning-artifacts` is renamed to `_bmad-outpu
 |---|---|
 | `planning-artifacts/prds/prd-PML-2026-06-18/` | `initiative-pml/prd-PML-2026-06-18/`; `prd.md` renamed to `prd-PML-2026-06-18.md`; `reconcile-brief.md` stays in the folder |
 | `planning-artifacts/briefs/brief-PML-2026-06-17/` | `initiative-pml/brief-PML-2026-06-17/`; `brief.md` renamed to `brief-PML-2026-06-17.md` |
-| `planning-artifacts/architecture.md` | `initiative-pml/architecture/architecture.md` |
-| `planning-artifacts/ux-brief-pack.md` | `initiative-pml/ux-brief-pack/ux-brief-pack.md` |
+| `initiative-pml/architecture/architecture.md` | `initiative-pml/architecture/architecture.md` |
+| `initiative-pml/ux-brief-pack/ux-brief-pack.md` | `initiative-pml/ux-brief-pack/ux-brief-pack.md` |
 | `planning-artifacts/ux-designs/design_handoff_pml/` | `initiative-pml/design_handoff_pml/` with a router `design_handoff_pml.md` (no single main file) |
-| `planning-artifacts/implementation-readiness-report-2026-08-09.md` | `initiative-pml/implementation-readiness-report-2026-08-09.md` |
-| `planning-artifacts/sprint-change-proposal-2026-08-09.md` | `initiative-pml/sprint-change-proposal-2026-08-09.md` |
-| `planning-artifacts/sprint-change-proposal-2026-09-17.md` | `initiative-pml/sprint-change-proposal-2026-09-17.md` |
-| `planning-artifacts/sprint-change-proposal-2026-09-23.md` | `initiative-pml/sprint-change-proposal-2026-09-23.md` |
-| `planning-artifacts/sprint-change-proposal-2026-09-24.md` | `initiative-pml/sprint-change-proposal-2026-09-24.md` |
-| `planning-artifacts/sprint-change-proposal-2026-10-10.md` | `initiative-pml/sprint-change-proposal-2026-10-10.md` |
-| `planning-artifacts/sprint-change-proposal-2026-10-11.md` | `initiative-pml/sprint-change-proposal-2026-10-11.md` |
-| `planning-artifacts/sprint-change-proposal-2026-10-11T1823Z.md` | `initiative-pml/sprint-change-proposal-2026-10-11T1823Z.md` |
-| `planning-artifacts/epics.md` | `initiative-pml/archive-v6/epics.md` after the ticket tree is written |
-| `implementation-artifacts/sprint-status.yaml` | `initiative-pml/archive-v6/sprint-status.yaml` |
-| `implementation-artifacts/epic-3-context.md` | `initiative-pml/archive-v6/epic-3-context.md` |
-| `implementation-artifacts/deferred-work.md` | `initiative-pml/deferred-work.md` |
-| `implementation-artifacts/epic-2-retro-2026-09-04.md` | `initiative-pml/tickets/epic-litigation-intelligence-tracker-apex/epic-litigation-intelligence-tracker-apex-retrospective.md` |
-| `implementation-artifacts/epic-3-retro-2026-09-22.md` and `epic-3-retro-2026-10-11.md` | combined into `initiative-pml/tickets/epic-governed-daily-loop-pipeline-gate-live/epic-governed-daily-loop-pipeline-gate-live-retrospective.md` |
+| `initiative-pml/implementation-readiness-report-2026-08-09.md` | `initiative-pml/implementation-readiness-report-2026-08-09.md` |
+| `initiative-pml/sprint-change-proposal-2026-08-09.md` | `initiative-pml/sprint-change-proposal-2026-08-09.md` |
+| `initiative-pml/sprint-change-proposal-2026-09-17.md` | `initiative-pml/sprint-change-proposal-2026-09-17.md` |
+| `initiative-pml/sprint-change-proposal-2026-09-23.md` | `initiative-pml/sprint-change-proposal-2026-09-23.md` |
+| `initiative-pml/sprint-change-proposal-2026-09-24.md` | `initiative-pml/sprint-change-proposal-2026-09-24.md` |
+| `initiative-pml/sprint-change-proposal-2026-10-10.md` | `initiative-pml/sprint-change-proposal-2026-10-10.md` |
+| `initiative-pml/sprint-change-proposal-2026-10-11.md` | `initiative-pml/sprint-change-proposal-2026-10-11.md` |
+| `initiative-pml/sprint-change-proposal-2026-10-11T1823Z.md` | `initiative-pml/sprint-change-proposal-2026-10-11T1823Z.md` |
+| `initiative-pml/archive-v6/epics.md` | `initiative-pml/archive-v6/epics.md` after the ticket tree is written |
+| `initiative-pml/archive-v6/sprint-status.yaml` | `initiative-pml/archive-v6/sprint-status.yaml` |
+| `initiative-pml/archive-v6/epic-3-context.md` | `initiative-pml/archive-v6/epic-3-context.md` |
+| `initiative-pml/deferred-work.md` | `initiative-pml/deferred-work.md` |
+| `initiative-pml/tickets/epic-litigation-intelligence-tracker-apex/epic-litigation-intelligence-tracker-apex-retrospective.md` | `initiative-pml/tickets/epic-litigation-intelligence-tracker-apex/epic-litigation-intelligence-tracker-apex-retrospective.md` |
+| `initiative-pml/archive-v6/epic-3-retro-2026-09-22.md` and `epic-3-retro-2026-10-11.md` | combined into `initiative-pml/tickets/epic-governed-daily-loop-pipeline-gate-live/epic-governed-daily-loop-pipeline-gate-live-retrospective.md` |
 
 No second PRD, brief, or architecture for a different product. No dated duplicate of one document name. `archive/` is created and left empty except `.gitkeep`.
 
@@ -206,5 +206,26 @@ The migration file says: ask whether to finish them in v6 first (the default).
 
 ## Approval
 
-Wait for the user to approve this plan. Nothing else changes until that approval.
+Patrick approved this plan on 2026-12-02 and answered: proceed with the migration now (do not stop to finish in-progress or in-review specs in v6 first).
+
+## Report
+
+`uv run _bmad/method/scripts/tickets.py --project-root /workspace status _bmad-output/initiative-pml` exited 0.
+
+Story 3.39's two records share commit `3cdf9dd5459d8e43bdbfc51efce2dbaf0695ea37` and have no `-<n>` suffix. The `spec-` file is the plan body. The numbered file is under `## Prior builds` and in `archive-v6/`.
+
+In-progress and in-review specs were migrated with their mapped statuses. They were not left for a v6 finish.
+
+Files outside the store that still name the old folders, left unchanged:
+
+- `README.md:62` — `_bmad-output/planning-artifacts/architecture.md`
+- `docs/deploy-runbook.md:7` — `_bmad-output/implementation-artifacts/spec-3-36-verify-the-corrected-staging-run-and-gateway.md`
+- `src/shared/ui/tokens.css:5` — `_bmad-output/planning-artifacts/ux-designs/design_handoff_pml/`
+- `src/shared/ui/pml.css:6` — `_bmad-output/planning-artifacts/ux-designs/design_handoff_pml/pml.css`
+
+`_bmad-output/implementation-artifacts/_review-2-1.diff` and `_review-2-4.diff` stayed in place.
+
+Backup: `.v6-v7-migration-backup-20261201-2100`. It is not in git.
+
+No `specs/spec-<slug>/` folder and no pre-release `spec-<slug>/` folder were present. `migrate_v6.py --fold-specs` was not run.
 
