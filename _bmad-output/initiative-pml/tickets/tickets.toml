@@ -1,0 +1,28 @@
+[[epic]]
+id = 1
+slug = "epic-dual-site-platform-design-system"
+title = "Dual-Site Platform & Design System"
+description = "Visitors (and the operator) can use branded apex, ops., and Access-gated admin shells with Classical/PML tokens, trust chrome, empty states, and dual-domain routing."
+covers = ["R36", "R38"]
+
+[[epic]]
+id = 2
+slug = "epic-litigation-intelligence-tracker-apex"
+title = "Litigation Intelligence Tracker (Apex)"
+description = "Readers can answer where the litigation stands and whether a platform is legal in a state, on the apex tracker."
+covers = ["R1", "R2", "R3", "R4", "R18", "R36", "R38", "R39", "R40", "R41", "R42", "R43", "R44"]
+
+[[epic]]
+id = 3
+slug = "epic-governed-daily-loop-pipeline-gate-live"
+title = "Governed Daily Loop (Pipeline → Gate → Live)"
+description = "Patrick can run the daily harness, and anyone can inspect Runs, Evidence, and pending Drafts on ops."
+covers = ["R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "R16", "R17", "R18", "R19", "R20", "R21", "R22", "R23", "R24", "R25", "R26", "R27", "R28", "R29", "R30", "R46", "R47", "R48", "R49", "R50"]
+
+[[epic]]
+id = 4
+slug = "epic-governance-narrative-invited-check"
+title = "Governance Narrative & Invited Check"
+description = "Readers explore the nine-layer explainer and build journal, and corrections queue for operator approval."
+covers = ["R31", "R32", "R33", "R34", "R35", "R37", "R39", "R45"]
+after = [{ epic = 3, needs = "story 3.37 is done and the Epic 3 retrospective is accepted-with-open-items (2026-10-11). Story 3.40 does not gate Epic 4." }]

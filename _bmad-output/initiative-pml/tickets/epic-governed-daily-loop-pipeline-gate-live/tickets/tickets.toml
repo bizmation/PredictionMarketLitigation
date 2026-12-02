@@ -1,0 +1,527 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Run, Draft & Evidence Data Model"
+description = "durable Run, Draft, and Evidence records in D1 with Zod contracts"
+verify = "a Run has id, timestamps, origin (`scheduled` | `catch-up` | `manual`), status (including empty, failed, stopped, awaiting, published), mode, spend fields. The public chip for `stopped` reads budget-stopped"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-run-draft-evidence-data-model"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "AI Gateway, Budget Envelope & Role→Model Config"
+description = "all LLM calls to go through AI Gateway with per-role models and a budget ceiling"
+verify = "versioned role→model config exists for orchestrator/drafter/reviewer/yolo (OpenRouter supported)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-2-ai-gateway-budget-envelope-role-model-config"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Daily Run Workflow & Empty Runs"
+description = "a scheduled daily Workflow that always produces a Run record—even on no-change days"
+verify = "a `DailyRunWorkflow` creates a Run with origin `scheduled` and durable step status (FR8, FR22)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-3-daily-run-workflow-empty-runs"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Source Monitoring & Draft Packaging"
+description = "Tier-1/Tier-2 source checks that produce Draft packages for the Approval Gate"
+verify = "each ingested/skipped item is labeled Tier-1 or Tier-2 with reasons on Evidence (FR9)"
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-4-source-monitoring-draft-packaging"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Drafter, Reviewer & Disagreement Flag"
+description = "multi-agent draft + review with eval signals and a disagreement flag"
+verify = "drafter agent(s) produce Draft body/diffs under the drafter model"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-5-drafter-reviewer-disagreement-flag"
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Guardrails, Action Policy & Scoped Context (Enforcement Layer)"
+description = "I/O guardrails, tool action policy, and scoped agent identity enforced around the generation agents"
+verify = "guardrail failures are recorded on the public Evidence record with rule identity, and hard-fail Drafts are blocked or escalated to human — never agent-auto-approvable (FR20)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-6-guardrails-action-policy-scoped-context"
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Public ops. Run Log"
+description = "a no-login run log on `ops.`"
+verify = "I see recent Runs with id, status chip, timestamp, origin flag, mode, spend, step summary, approval outcome (FR27, UX-DR17)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-7-public-ops-run-log"
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "Evidence Detail Projection"
+description = "full Evidence detail for a Run on `ops.`"
+verify = "I see steps/tools, model/prompt versions, spend, evals (or explicit empty/not-run), full Draft text, lineage/provenance (claim → sources → Run → approval) (FR25, FR28)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-8-evidence-detail-projection"
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "Public Pending Drafts (Not Live)"
+description = "to read full pending Draft bodies on `ops.` clearly labeled not-live"
+verify = "full draft body, proposed F1 diffs, flags, confidence/eval badge, and Evidence links are visible without login (FR15)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-9-public-pending-drafts-not-live"
+refine = true
+
+[[entry]]
+id = 10
+type = "story"
+title = "Admin HITL Approval Queue"
+description = "an Access-protected queue to approve, edit-then-approve, or reject drafts"
+verify = "I can navigate drafts (keyboard J/K) and take A approve / E edit / R reject actions (UX-DR20, FR14–15)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-10-admin-hitl-approval-queue"
+refine = true
+
+[[entry]]
+id = 11
+type = "story"
+title = "Publish to Live F1 with Provenance & Diffs"
+description = "approved Drafts to update live F1 with frozen provenance and a public before/after diff on `ops.`"
+verify = "live F1 entities update only via this path (agents have no direct publish tool) (FR21)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-11-publish-to-live-f1-provenance-diffs"
+refine = true
+
+[[entry]]
+id = 12
+type = "story"
+title = "Operator Loop Controls"
+description = "to manually trigger, inspect, and safely supersede Runs"
+verify = "it appears publicly with origin `manual` (FR12)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-12-operator-loop-controls"
+refine = true
+
+[[entry]]
+id = 13
+type = "story"
+title = "Autonomous Mode, YOLO Bounds & Mode Transparency"
+description = "optional Autonomous mode with visible bounds and audit trail"
+verify = "enable/disable writes an audited event visible on `ops.` (FR16, FR30)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-13-autonomous-mode-yolo-bounds-mode-transparency"
+refine = true
+
+[[entry]]
+id = 14
+type = "story"
+title = "Steering Channel Foundation, Action Policy & Evidence"
+description = "an Access-gated conversational channel to the agent fleet that is bounded by action policy and projected as Evidence"
+verify = "a `steward` agent role exists in the versioned role→model config with its own model binding (FR-48, extends 3.2)"
+covers = ["R12", "R14", "R26", "R28"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-14-steering-channel-foundation-action-policy-evidence"
+refine = true
+
+[[entry]]
+id = 15
+type = "story"
+title = "Draft Interrogation (Read-Only)"
+description = "to ask a pending Draft why it says what it says"
+verify = "the steward answers grounded in that Run's Evidence: proposed diffs, sources consulted and skipped with reasons, tier labels, guardrail outcomes, confidence/eval derivation, drafter-vs-reviewer disagreement when present (FR-46)"
+covers = ["R24", "R28"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-15-draft-interrogation-read-only"
+refine = true
+
+[[entry]]
+id = 16
+type = "story"
+title = "Conversational Draft Revision"
+description = "to correct a Draft by telling the agent what is wrong"
+verify = "the drafter regenerates the Draft under the **same Run ID**, producing a new Draft version without creating a conflicting duplicate Draft set (FR-47, FR-22)"
+covers = ["R7", "R13", "R14", "R15", "R18", "R25"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-16-conversational-draft-revision"
+refine = true
+
+[[entry]]
+id = 17
+type = "story"
+title = "Conversational Pipeline Steering"
+description = "to change what the pipeline watches and escalates by instruction"
+verify = "the change writes a new version row in `pipeline_config_versions` with actor, timestamp, prior value, new value (FR-48)"
+covers = ["R9", "R18", "R26", "R28"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-17-conversational-pipeline-steering"
+refine = true
+
+[[entry]]
+id = 18
+type = "story"
+title = "Standing Corrections & Durable Guidance"
+description = "my corrections to persist so the agent stops repeating the same mistake"
+verify = "the item is stored versioned and attributed in `standing_guidance`, and can be listed, edited, and revoked (FR-49)"
+covers = ["R16", "R18", "R27", "R28"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-18-standing-corrections-durable-guidance"
+refine = true
+
+[[entry]]
+id = 19
+type = "story"
+title = "Epic 3 Hardening — Timeouts, Gateway Seed & Deferred Closure"
+description = "the governed loop to fail loudly on hung I/O and to have a working model config out of the box"
+verify = "it fails with the existing typed outcome (`source.skipped` reason, `provider_error`, or a designed client error state) and never leaves a Run `running` or a page chrome-only"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-19-epic-3-hardening-timeouts-gateway-seed"
+refine = true
+
+[[entry]]
+id = 20
+type = "story"
+title = "OpenRouter Provider via AI Gateway"
+description = "paid, per-role OpenRouter models routed through AI Gateway"
+verify = "the gateway resolves the configured provider (not the default binding) and refuses a mismatch as `gateway_not_configured`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-20-openrouter-provider-via-ai-gateway"
+refine = true
+
+[[entry]]
+id = 21
+type = "story"
+title = "First Live Connector"
+description = "one Tier-1 source polled for real"
+verify = "new docket events become Drafts with entity diffs, sources, and Tier-1 citations (3.4 contract) under the 60 s deadline"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-21-first-live-connector"
+refine = true
+
+[[entry]]
+id = 22
+type = "story"
+title = "Staging ops host (`ops-build`)"
+description = "the ops shell on `ops-build.predictionmarketlitigation.com`"
+verify = "`ops-build.predictionmarketlitigation.com` is a custom domain on `pml-build` only"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-22-staging-ops-host"
+refine = true
+
+[[entry]]
+id = 23
+type = "story"
+title = "Fail a total CourtListener outage"
+description = "a day when every docket fetch fails to be a failed Run"
+verify = "the source is `failed: true` and a zero-draft Run finishes `failed`, not `empty`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-23-fail-a-total-courtlistener-outage"
+refine = true
+
+[[entry]]
+id = 24
+type = "story"
+title = "Retire “pipeline is not live” copy"
+description = "the page to describe the pipeline that is actually running"
+verify = "the masthead says there are no pending drafts and links to the ops shell, and it does not say the pipeline is not live"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-24-retire-pipeline-not-live-copy"
+refine = true
+
+[[entry]]
+id = 25
+type = "story"
+title = "Stamp the budget ceiling onto each new Run"
+description = "each Run to show the budget ceiling that was in force when it started"
+verify = "`runs.budget_cents` is that default"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-25-stamp-run-budget-ceiling"
+refine = true
+
+[[entry]]
+id = 26
+type = "story"
+title = "Reconcile canonical Epic 3 planning"
+description = "Reconcile canonical Epic 3 planning"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-26-reconcile-canonical-epic-3-planning"
+refine = true
+
+[[entry]]
+id = 27
+type = "story"
+title = "Constrain connector pagination credentials"
+description = "Constrain connector pagination credentials"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-27-constrain-connector-pagination-credentials"
+refine = true
+
+[[entry]]
+id = 28
+type = "story"
+title = "Enforce evaluation readiness and sealed Drafts"
+description = "Enforce evaluation readiness and sealed Drafts"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-28-enforce-evaluation-readiness-and-sealed-drafts"
+refine = true
+
+[[entry]]
+id = 29
+type = "story"
+title = "Make publication and Run finalization atomic"
+description = "Make publication and Run finalization atomic"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-29-make-publication-and-run-finalization-atomic"
+refine = true
+
+[[entry]]
+id = 30
+type = "story"
+title = "Define and enforce bounded provider cost"
+description = "Define and enforce bounded provider cost"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-30-define-and-enforce-bounded-provider-cost"
+refine = true
+
+[[entry]]
+id = 31
+type = "story"
+title = "Reserve and settle paid calls atomically"
+description = "Reserve and settle paid calls atomically"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-31-reserve-and-settle-paid-calls-atomically"
+refine = true
+
+[[entry]]
+id = 32
+type = "story"
+title = "Recover durable packages and pin consumed configuration"
+description = "Recover durable packages and pin consumed configuration"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-32-recover-durable-packages-and-pin-consumed-configuration"
+refine = true
+
+[[entry]]
+id = 33
+type = "story"
+title = "Make Run admission and dispatch failures explicit"
+description = "Make Run admission and dispatch failures explicit"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-33-make-run-admission-and-dispatch-failures-explicit"
+refine = true
+
+[[entry]]
+id = 34
+type = "story"
+title = "Test the executing DailyRunWorkflow"
+description = "Test the executing DailyRunWorkflow"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-34-test-the-executing-dailyrunworkflow"
+refine = true
+
+[[entry]]
+id = 35
+type = "story"
+title = "Drive apex pending copy from public Draft data"
+description = "Drive apex pending copy from public Draft data"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-35-drive-apex-pending-copy-from-public-draft-data"
+refine = true
+
+[[entry]]
+id = 36
+type = "story"
+title = "Verify the corrected staging Run and gateway"
+description = "Verify the corrected staging Run and gateway"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-36-verify-the-corrected-staging-run-and-gateway"
+refine = true
+
+[[entry]]
+id = 37
+type = "story"
+title = "Prove the live governed loop and reassess Epic 3"
+description = "Prove the live governed loop and reassess Epic 3"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-37-prove-the-live-governed-loop-and-reassess-epic-3"
+refine = true
+
+[[entry]]
+id = 38
+type = "story"
+title = "Pace CourtListener requests and recover from HTTP 429"
+description = "Pace CourtListener requests and recover from HTTP 429"
+verify = "The acceptance criteria in the archived epics.md for this story hold."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-38-pace-courtlistener-requests-and-recover-from-http-429"
+refine = true
+
+[[entry]]
+id = 39
+type = "story"
+title = "Wire seeded CFTC, SCOTUS, and legal-news sources"
+description = "the three seeded sources that are not CourtListener to be monitored"
+verify = "CFTC press and SCOTUS docket are consulted as Tier-1, and Legal news leads is consulted as Tier-2"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-39-wire-seeded-cftc-scotus-and-legal-news-sources"
+refine = true
+
+[[entry]]
+id = 40
+type = "story"
+title = "Add further web and publication sources"
+description = "Web and publication sources beyond the four seeded names are monitored, and Tier-2 leads are not limited to the single Legal news leads row."
+verify = """
+**Given** a list Patrick has named, each item with a display name, https URL, and tier
+**When** that list is added to `poll_sources`
+**Then** each named source is consulted on a Run, or skipped with a scrubbed access reason other than `not wired`
+**And** a web or publication lead that is not itself a primary document is Tier-2
+**And** a Tier-2-only Draft stays ineligible for agent auto-approval (FR-9, FR-17)
+**And** no URL is added that Patrick did not name
+**And** this story does not deploy, call staging or production, or make a paid model call until a later approved story says so
+"""
+covers = ["R9", "R17"]
+after = [39]
+hitl = false
+risk = "low"
+v6_key = "3-40-add-further-web-and-publication-sources"
+refine = false
