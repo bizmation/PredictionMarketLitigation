@@ -23,7 +23,7 @@ deferred:
     location: >-
       src/pipeline/ai/gateway.ts:catalogDecimal and DeepInfra preflight
     severity: medium (unverified)
-ticket: deepinfra-provider-option
+ticket: story-deepinfra-provider-option
 ---
 
 <intent-contract>

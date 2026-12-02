@@ -1,6 +1,6 @@
 ---
 type: architecture
-title: "document"
+title: "Architecture Decision Document"
 created: 2026-06-18
 stepsCompleted: [1, 2, 3, 4, 5, 6, 7, 8]
 inputDocuments:
@@ -369,7 +369,7 @@ Cron / schedule
 
 **Event System Patterns (Evidence / workflow progress):**
 - Step/event names: `dot.case` lowercase — `run.started`, `source.fetched`, `draft.created`, `gate.awaiting_approval`, `gate.decided`, `run.stopped`
-- Steering vocabulary: `steering.turn`, `steering.applied`, `draft.revised`, `config.steered`, `guidance.recorded`, `guidance.revoked`. The August proposal’s illustrative `steering.denied` was refined in the [3.14 implementation contract](../initiative-pml/tickets/epic-governed-daily-loop-pipeline-gate-live/tickets/story-steering-channel-foundation-action-policy-evidence-plan.md): denied tools produce `guardrails.failed`; config refusal is `config.steered` with `refused: true` per 3.17. Do not invent a `steering.denied` schema value.
+- Steering vocabulary: `steering.turn`, `steering.applied`, `draft.revised`, `config.steered`, `guidance.recorded`, `guidance.revoked`. The August proposal’s illustrative `steering.denied` was refined in the [3.14 implementation contract](../tickets/epic-governed-daily-loop-pipeline-gate-live/tickets/story-steering-channel-foundation-action-policy-evidence-plan.md): denied tools produce `guardrails.failed`; config refusal is `config.steered` with `refused: true` per 3.17. Do not invent a `steering.denied` schema value.
 - Payload: `{ type, at, runId, ... }` validated by Zod
 - Public Evidence is append-oriented projection rows, not raw CF log dump
 
@@ -770,4 +770,4 @@ flowchart TD
 
 Status vocabulary is `awaiting`, `stopped`, and `run.stopped`; earlier `awaiting-approval`/`run.budget_stopped` examples are historical sketches, not schema authority. September 17 accepted global model-config version auditing in place of per-Run `gateway.config_changed` Evidence; pipeline steering still emits `config.steered`. Required corrective invariants above remain outstanding until their owning stories pass.
 
-The generic 30-second admin POST deadline has one approved exception: the steering composer uses `2 × PROVIDER_TIMEOUT_MS + 10_000` (130 seconds), as Patrick decided in [3.19 frozen boundaries](../initiative-pml/tickets/epic-governed-daily-loop-pipeline-gate-live/tickets/story-epic-3-hardening-timeouts-gateway-seed-deferred-closure-plan.md). The Workers AI seed remains the initial configuration; enabling OpenRouter uses an explicit versioned configuration change rather than rewriting the seed.
+The generic 30-second admin POST deadline has one approved exception: the steering composer uses `2 × PROVIDER_TIMEOUT_MS + 10_000` (130 seconds), as Patrick decided in [3.19 frozen boundaries](../tickets/epic-governed-daily-loop-pipeline-gate-live/tickets/story-epic-3-hardening-timeouts-gateway-seed-deferred-closure-plan.md). The Workers AI seed remains the initial configuration; enabling OpenRouter uses an explicit versioned configuration change rather than rewriting the seed.

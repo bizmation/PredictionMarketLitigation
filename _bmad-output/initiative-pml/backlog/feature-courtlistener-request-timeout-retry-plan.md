@@ -8,7 +8,7 @@ baseline_commit: '16b6153b19fbfe91a88c733c55e9ea42d9f8afec'
 review_loop_iteration: 0
 context:
   - '{project-root}/_bmad-output/initiative-pml/archive-v6/epic-3-context.md'
-ticket: courtlistener-request-timeout-retry
+ticket: story-courtlistener-request-timeout-retry
 baseline_revision: 16b6153b19fbfe91a88c733c55e9ea42d9f8afec
 ---
 

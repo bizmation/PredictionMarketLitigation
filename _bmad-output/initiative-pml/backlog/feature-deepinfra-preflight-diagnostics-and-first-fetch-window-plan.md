@@ -8,7 +8,7 @@ baseline_commit: '402107e90b99981ae7abc823d52fac6af93d514b'
 review_loop_iteration: 0
 context:
   - '{project-root}/_bmad-output/initiative-pml/archive-v6/epic-3-context.md'
-ticket: deepinfra-preflight-diagnostics-and-first-fetch-window
+ticket: story-deepinfra-preflight-diagnostics-and-first-fetch-window
 baseline_revision: 402107e90b99981ae7abc823d52fac6af93d514b
 ---
 

@@ -11,7 +11,7 @@ context: []
 warnings:
   - oversized
 deferred: []
-ticket: gh-68-deepinfra-provider-call-failed-diagnostics
+ticket: story-gh-68-deepinfra-provider-call-failed-diagnostics
 ---
 
 <intent-contract>

@@ -11,7 +11,7 @@ context:
 warnings:
   - oversized
 deferred: []
-ticket: gh-64-apply-approved-review-patches
+ticket: story-gh-64-apply-approved-review-patches
 ---
 
 <intent-contract>

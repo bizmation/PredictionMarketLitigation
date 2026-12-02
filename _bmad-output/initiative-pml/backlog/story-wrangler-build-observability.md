@@ -1,25 +1,26 @@
 ---
 type: story
-title: "Intent"
+title: "Enable full Workers Observability on the build environment"
 parent:
 covers: []
 sources: []
-companions: []
+companions:
+  - _bmad-output/initiative-pml/backlog/feature-wrangler-build-observability-plan.md
 after: []
 hitl: false
 risk: low
 refined: false
 ---
 
-# Intent
+# Enable full Workers Observability on the build environment
 
 ## Description
 
-Intent
+Staging (`env.build`, Worker `pml-build`) inherits top-level `observability: { enabled: true }`, which turns on Workers Logs and leaves traces and invocation logs unspecified. Operator diagnosis of the staging pipeline needs traces and invocation logs sampled at 100%, without changing production. Add an `observability` object on `env.build` only, using the keys already defined by installed Wrangler 4.120. Pin that shape, and the unchanged top-level object, in the existing Wrangler config test.
 
 ## Requirements
 
-Verify: The migrated build record beside this file holds the original criteria.
+Verify: Put the block only under `env.build`. Keep top-level `observability` exactly `{ "enabled": true }`. Keep `env.build.vars` exactly `{ "FIRST_FETCH_WINDOW_DAYS": "3" }`. Use schema keys from `node_modules/wrangler/config-schema.json` `definitions.Observability` (Wrangler 4.120.0). Repeat `enabled: true` inside the build block, because an environment `observability` object replaces the inherited one. Update the env comment that still says observability inherits from the top level. JSON numbers for sampling rates (`1`, not `"1"`).
 
 ## References
 

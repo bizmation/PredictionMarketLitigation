@@ -509,10 +509,18 @@ refine = true
 id = 40
 type = "story"
 title = "Add further web and publication sources"
-description = "web and publication sources beyond the four seeded names"
-verify = "each named source is consulted on a Run, or skipped with a scrubbed access reason other than `not wired`"
-covers = ["R2", "R10"]
-after = []
+description = "Web and publication sources beyond the four seeded names are monitored, and Tier-2 leads are not limited to the single Legal news leads row."
+verify = """
+**Given** a list Patrick has named, each item with a display name, https URL, and tier
+**When** that list is added to `poll_sources`
+**Then** each named source is consulted on a Run, or skipped with a scrubbed access reason other than `not wired`
+**And** a web or publication lead that is not itself a primary document is Tier-2
+**And** a Tier-2-only Draft stays ineligible for agent auto-approval (FR-9, FR-17)
+**And** no URL is added that Patrick did not name
+**And** this story does not deploy, call staging or production, or make a paid model call until a later approved story says so
+"""
+covers = ["R9", "R17"]
+after = [39]
 hitl = false
 risk = "low"
 v6_key = "3-40-add-further-web-and-publication-sources"

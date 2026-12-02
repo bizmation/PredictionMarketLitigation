@@ -10,7 +10,7 @@ followup_review_recommended: false
 context: []
 warnings: []
 deferred: []
-ticket: switch-llm-roles-to-deepseek-v4-flash
+ticket: story-switch-llm-roles-to-deepseek-v4-flash
 baseline_revision: 16c3dfd77f83fc4143da224339902e7201fa91b8
 ---
 

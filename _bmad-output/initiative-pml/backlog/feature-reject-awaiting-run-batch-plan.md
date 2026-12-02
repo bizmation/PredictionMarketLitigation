@@ -8,7 +8,7 @@ baseline_commit: '01906011bf40785f0003dd6f00f9e8a0c8875b9c'
 review_loop_iteration: 0
 context:
   - '{project-root}/_bmad-output/initiative-pml/archive-v6/epic-3-context.md'
-ticket: reject-awaiting-run-batch
+ticket: story-reject-awaiting-run-batch
 baseline_revision: 01906011bf40785f0003dd6f00f9e8a0c8875b9c
 ---
 

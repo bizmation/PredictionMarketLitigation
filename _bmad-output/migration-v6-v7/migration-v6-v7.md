@@ -7,7 +7,7 @@ created: 2026-12-01
 
 # Move v6 planning and implementation artifacts into the v7 initiative layout
 
-Module `method`, from `6` to `7`. This file is the plan. Status is `draft`. Nothing else has been moved or edited.
+Module `method`, from `6` to `7`. This file is the executed plan. Status is `done`. The moves below were applied on 2026-12-02.
 
 ## Answers recorded
 
@@ -41,23 +41,23 @@ The planning folder `_bmad-output/planning-artifacts` is renamed to `_bmad-outpu
 |---|---|
 | `planning-artifacts/prds/prd-PML-2026-06-18/` | `initiative-pml/prd-PML-2026-06-18/`; `prd.md` renamed to `prd-PML-2026-06-18.md`; `reconcile-brief.md` stays in the folder |
 | `planning-artifacts/briefs/brief-PML-2026-06-17/` | `initiative-pml/brief-PML-2026-06-17/`; `brief.md` renamed to `brief-PML-2026-06-17.md` |
-| `initiative-pml/architecture/architecture.md` | `initiative-pml/architecture/architecture.md` |
-| `initiative-pml/ux-brief-pack/ux-brief-pack.md` | `initiative-pml/ux-brief-pack/ux-brief-pack.md` |
+| `planning-artifacts/architecture.md` | `initiative-pml/architecture/architecture.md` |
+| `planning-artifacts/ux-brief-pack.md` | `initiative-pml/ux-brief-pack/ux-brief-pack.md` |
 | `planning-artifacts/ux-designs/design_handoff_pml/` | `initiative-pml/design_handoff_pml/` with a router `design_handoff_pml.md` (no single main file) |
-| `initiative-pml/implementation-readiness-report-2026-08-09.md` | `initiative-pml/implementation-readiness-report-2026-08-09.md` |
-| `initiative-pml/sprint-change-proposal-2026-08-09.md` | `initiative-pml/sprint-change-proposal-2026-08-09.md` |
-| `initiative-pml/sprint-change-proposal-2026-09-17.md` | `initiative-pml/sprint-change-proposal-2026-09-17.md` |
-| `initiative-pml/sprint-change-proposal-2026-09-23.md` | `initiative-pml/sprint-change-proposal-2026-09-23.md` |
-| `initiative-pml/sprint-change-proposal-2026-09-24.md` | `initiative-pml/sprint-change-proposal-2026-09-24.md` |
-| `initiative-pml/sprint-change-proposal-2026-10-10.md` | `initiative-pml/sprint-change-proposal-2026-10-10.md` |
-| `initiative-pml/sprint-change-proposal-2026-10-11.md` | `initiative-pml/sprint-change-proposal-2026-10-11.md` |
-| `initiative-pml/sprint-change-proposal-2026-10-11T1823Z.md` | `initiative-pml/sprint-change-proposal-2026-10-11T1823Z.md` |
-| `initiative-pml/archive-v6/epics.md` | `initiative-pml/archive-v6/epics.md` after the ticket tree is written |
-| `initiative-pml/archive-v6/sprint-status.yaml` | `initiative-pml/archive-v6/sprint-status.yaml` |
-| `initiative-pml/archive-v6/epic-3-context.md` | `initiative-pml/archive-v6/epic-3-context.md` |
-| `initiative-pml/deferred-work.md` | `initiative-pml/deferred-work.md` |
-| `initiative-pml/tickets/epic-litigation-intelligence-tracker-apex/epic-litigation-intelligence-tracker-apex-retrospective.md` | `initiative-pml/tickets/epic-litigation-intelligence-tracker-apex/epic-litigation-intelligence-tracker-apex-retrospective.md` |
-| `initiative-pml/archive-v6/epic-3-retro-2026-09-22.md` and `epic-3-retro-2026-10-11.md` | combined into `initiative-pml/tickets/epic-governed-daily-loop-pipeline-gate-live/epic-governed-daily-loop-pipeline-gate-live-retrospective.md` |
+| `planning-artifacts/implementation-readiness-report-2026-08-09.md` | `initiative-pml/implementation-readiness-report-2026-08-09.md` |
+| `planning-artifacts/sprint-change-proposal-2026-08-09.md` | `initiative-pml/sprint-change-proposal-2026-08-09.md` |
+| `planning-artifacts/sprint-change-proposal-2026-09-17.md` | `initiative-pml/sprint-change-proposal-2026-09-17.md` |
+| `planning-artifacts/sprint-change-proposal-2026-09-23.md` | `initiative-pml/sprint-change-proposal-2026-09-23.md` |
+| `planning-artifacts/sprint-change-proposal-2026-09-24.md` | `initiative-pml/sprint-change-proposal-2026-09-24.md` |
+| `planning-artifacts/sprint-change-proposal-2026-10-10.md` | `initiative-pml/sprint-change-proposal-2026-10-10.md` |
+| `planning-artifacts/sprint-change-proposal-2026-10-11.md` | `initiative-pml/sprint-change-proposal-2026-10-11.md` |
+| `planning-artifacts/sprint-change-proposal-2026-10-11T1823Z.md` | `initiative-pml/sprint-change-proposal-2026-10-11T1823Z.md` |
+| `planning-artifacts/epics.md` | `initiative-pml/archive-v6/epics.md` after the ticket tree is written |
+| `implementation-artifacts/sprint-status.yaml` | `initiative-pml/archive-v6/sprint-status.yaml` |
+| `implementation-artifacts/epic-3-context.md` | `initiative-pml/archive-v6/epic-3-context.md` |
+| `implementation-artifacts/deferred-work.md` | `initiative-pml/deferred-work.md` |
+| `implementation-artifacts/epic-2-retro-2026-09-04.md` | `initiative-pml/tickets/epic-litigation-intelligence-tracker-apex/epic-litigation-intelligence-tracker-apex-retrospective.md` |
+| `implementation-artifacts/epic-3-retro-2026-09-22.md` and `implementation-artifacts/epic-3-retro-2026-10-11.md` | combined into `initiative-pml/tickets/epic-governed-daily-loop-pipeline-gate-live/epic-governed-daily-loop-pipeline-gate-live-retrospective.md` |
 
 No second PRD, brief, or architecture for a different product. No dated duplicate of one document name. `archive/` is created and left empty except `.gitkeep`.
 
@@ -87,39 +87,39 @@ Story `3.39` has two records added in the same commit `3cdf9dd5459d8e43bdbfc51ef
 | story | title | v6_key | sprint status | records | disposition |
 |---|---|---|---|---|---|
 | 1.1 | Scaffold Cloudflare Agents Starter | `1-1-scaffold-cloudflare-agents-starter` | done | 1-1-scaffold-cloudflare-agents-starter.md | plan `story-scaffold-cloudflare-agents-starter-plan.md` status mapped from sprint `done` |
-| 1.2 | Design Tokens & Core Trust Components | `1-2-design-tokens-core-trust-components` | done | 1-2-design-tokens-core-trust-components.md | plan `story-design-tokens-and-core-trust-components-plan.md` status mapped from sprint `done` |
-| 1.3 | Dual-Site Shells & Trust Chrome | `1-3-dual-site-shells-trust-chrome` | done | 1-3-dual-site-shells-trust-chrome.md | plan `story-dual-site-shells-and-trust-chrome-plan.md` status mapped from sprint `done` |
+| 1.2 | Design Tokens & Core Trust Components | `1-2-design-tokens-core-trust-components` | done | 1-2-design-tokens-core-trust-components.md | plan `story-design-tokens-core-trust-components-plan.md` status mapped from sprint `done` |
+| 1.3 | Dual-Site Shells & Trust Chrome | `1-3-dual-site-shells-trust-chrome` | done | 1-3-dual-site-shells-trust-chrome.md | plan `story-dual-site-shells-trust-chrome-plan.md` status mapped from sprint `done` |
 | 1.4 | Admin Access Protection | `1-4-admin-access-protection` | done | 1-4-admin-access-protection.md | plan `story-admin-access-protection-plan.md` status mapped from sprint `done` |
-| 1.5 | Deploy Pipeline & Environments | `1-5-deploy-pipeline-environments` | done | 1-5-deploy-pipeline-environments.md | plan `story-deploy-pipeline-and-environments-plan.md` status mapped from sprint `done` |
-| 2.1 | F1 Data Model, APIs & Case-Law Seed | `2-1-f1-data-model-apis-case-law-seed` | done | 2-1-f1-data-model-apis-case-law-seed.md | plan `story-f1-data-model-apis-and-case-law-seed-plan.md` status mapped from sprint `done` |
+| 1.5 | Deploy Pipeline & Environments | `1-5-deploy-pipeline-environments` | done | 1-5-deploy-pipeline-environments.md | plan `story-deploy-pipeline-environments-plan.md` status mapped from sprint `done` |
+| 2.1 | F1 Data Model, APIs & Case-Law Seed | `2-1-f1-data-model-apis-case-law-seed` | done | 2-1-f1-data-model-apis-case-law-seed.md | plan `story-f1-data-model-apis-case-law-seed-plan.md` status mapped from sprint `done` |
 | 2.2 | Apex Orientation Chrome | `2-2-apex-orientation-chrome` | done | 2-2-apex-orientation-chrome.md | plan `story-apex-orientation-chrome-plan.md` status mapped from sprint `done` |
 | 2.3 | Circuit-Split Heat Map | `2-3-circuit-split-heat-map` | done | 2-3-circuit-split-heat-map.md | plan `story-circuit-split-heat-map-plan.md` status mapped from sprint `done` |
 | 2.4 | State Status Board (Synced with Map) | `2-4-state-status-board-synced-with-map` | done | 2-4-state-status-board-synced-with-map.md | plan `story-state-status-board-synced-with-map-plan.md` status mapped from sprint `done` |
-| 2.5 | Case List, Detail & Rich Filters | `2-5-case-list-detail-rich-filters` | done | 2-5-case-list-detail-rich-filters.md | plan `story-case-list-detail-and-rich-filters-plan.md` status mapped from sprint `done` |
+| 2.5 | Case List, Detail & Rich Filters | `2-5-case-list-detail-rich-filters` | done | 2-5-case-list-detail-rich-filters.md | plan `story-case-list-detail-rich-filters-plan.md` status mapped from sprint `done` |
 | 2.6 | Issue Map Synced to Cases | `2-6-issue-map-synced-to-cases` | done | 2-6-issue-map-synced-to-cases.md | plan `story-issue-map-synced-to-cases-plan.md` status mapped from sprint `done` |
 | 2.7 | Entity Ledger | `2-7-entity-ledger` | done | 2-7-entity-ledger.md | plan `story-entity-ledger-plan.md` status mapped from sprint `done` |
 | 2.8 | Qualitative Cert Signal | `2-8-qualitative-cert-signal` | done | 2-8-qualitative-cert-signal.md | plan `story-qualitative-cert-signal-plan.md` status mapped from sprint `done` |
-| 2.9 | Reader Cert Poll & Tally API | `2-9-reader-cert-poll-tally-api` | done | 2-9-reader-cert-poll-tally-api.md | plan `story-reader-cert-poll-and-tally-api-plan.md` status mapped from sprint `done` |
-| 2.10 | Trust Furniture, Donations & ops. Handoff | `2-10-trust-furniture-donations-ops-handoff` | done | 2-10-trust-furniture-donations-ops-handoff.md | plan `story-trust-furniture-donations-and-ops-handoff-plan.md` status mapped from sprint `done` |
-| 3.1 | Run, Draft & Evidence Data Model | `3-1-run-draft-evidence-data-model` | done | spec-3-1-run-draft-evidence-data-model.md | plan `story-run-draft-and-evidence-data-model-plan.md` status mapped from sprint `done` |
+| 2.9 | Reader Cert Poll & Tally API | `2-9-reader-cert-poll-tally-api` | done | 2-9-reader-cert-poll-tally-api.md | plan `story-reader-cert-poll-tally-api-plan.md` status mapped from sprint `done` |
+| 2.10 | Trust Furniture, Donations & ops. Handoff | `2-10-trust-furniture-donations-ops-handoff` | done | 2-10-trust-furniture-donations-ops-handoff.md | plan `story-trust-furniture-donations-ops-handoff-plan.md` status mapped from sprint `done` |
+| 3.1 | Run, Draft & Evidence Data Model | `3-1-run-draft-evidence-data-model` | done | spec-3-1-run-draft-evidence-data-model.md | plan `story-run-draft-evidence-data-model-plan.md` status mapped from sprint `done` |
 | 3.2 | AI Gateway, Budget Envelope & Role→Model Config | `3-2-ai-gateway-budget-envelope-role-model-config` | done | spec-3-2-ai-gateway-budget-envelope-role-model-config.md | plan `story-ai-gateway-budget-envelope-and-role-model-config-plan.md` status mapped from sprint `done` |
-| 3.3 | Daily Run Workflow & Empty Runs | `3-3-daily-run-workflow-empty-runs` | done | spec-3-3-daily-run-workflow-empty-runs.md | plan `story-daily-run-workflow-and-empty-runs-plan.md` status mapped from sprint `done` |
-| 3.4 | Source Monitoring & Draft Packaging | `3-4-source-monitoring-draft-packaging` | done | spec-3-4-source-monitoring-draft-packaging.md | plan `story-source-monitoring-and-draft-packaging-plan.md` status mapped from sprint `done` |
-| 3.5 | Drafter, Reviewer & Disagreement Flag | `3-5-drafter-reviewer-disagreement-flag` | done | spec-3-5-drafter-reviewer-disagreement-flag.md | plan `story-drafter-reviewer-and-disagreement-flag-plan.md` status mapped from sprint `done` |
-| 3.6 | Guardrails, Action Policy & Scoped Context (Enforcement Layer) | `3-6-guardrails-action-policy-scoped-context` | done | spec-3-6-guardrails-action-policy-scoped-context.md | plan `story-guardrails-action-policy-and-scoped-context-enforcement-layer-plan.md` status mapped from sprint `done` |
+| 3.3 | Daily Run Workflow & Empty Runs | `3-3-daily-run-workflow-empty-runs` | done | spec-3-3-daily-run-workflow-empty-runs.md | plan `story-daily-run-workflow-empty-runs-plan.md` status mapped from sprint `done` |
+| 3.4 | Source Monitoring & Draft Packaging | `3-4-source-monitoring-draft-packaging` | done | spec-3-4-source-monitoring-draft-packaging.md | plan `story-source-monitoring-draft-packaging-plan.md` status mapped from sprint `done` |
+| 3.5 | Drafter, Reviewer & Disagreement Flag | `3-5-drafter-reviewer-disagreement-flag` | done | spec-3-5-drafter-reviewer-disagreement-flag.md | plan `story-drafter-reviewer-disagreement-flag-plan.md` status mapped from sprint `done` |
+| 3.6 | Guardrails, Action Policy & Scoped Context (Enforcement Layer) | `3-6-guardrails-action-policy-scoped-context` | done | spec-3-6-guardrails-action-policy-scoped-context.md | plan `story-guardrails-action-policy-scoped-context-enforcement-layer-plan.md` status mapped from sprint `done` |
 | 3.7 | Public ops. Run Log | `3-7-public-ops-run-log` | done | spec-3-7-public-ops-run-log.md | plan `story-public-ops-run-log-plan.md` status mapped from sprint `done` |
 | 3.8 | Evidence Detail Projection | `3-8-evidence-detail-projection` | done | spec-3-8-evidence-detail-projection.md | plan `story-evidence-detail-projection-plan.md` status mapped from sprint `done` |
 | 3.9 | Public Pending Drafts (Not Live) | `3-9-public-pending-drafts-not-live` | done | spec-3-9-public-pending-drafts-not-live.md | plan `story-public-pending-drafts-not-live-plan.md` status mapped from sprint `done` |
 | 3.10 | Admin HITL Approval Queue | `3-10-admin-hitl-approval-queue` | done | spec-3-10-admin-hitl-approval-queue.md | plan `story-admin-hitl-approval-queue-plan.md` status mapped from sprint `done` |
-| 3.11 | Publish to Live F1 with Provenance & Diffs | `3-11-publish-to-live-f1-provenance-diffs` | done | spec-3-11-publish-to-live-f1-provenance-diffs.md | plan `story-publish-to-live-f1-with-provenance-and-diffs-plan.md` status mapped from sprint `done` |
+| 3.11 | Publish to Live F1 with Provenance & Diffs | `3-11-publish-to-live-f1-provenance-diffs` | done | spec-3-11-publish-to-live-f1-provenance-diffs.md | plan `story-publish-to-live-f1-with-provenance-diffs-plan.md` status mapped from sprint `done` |
 | 3.12 | Operator Loop Controls | `3-12-operator-loop-controls` | done | spec-3-12-operator-loop-controls.md | plan `story-operator-loop-controls-plan.md` status mapped from sprint `done` |
-| 3.13 | Autonomous Mode, YOLO Bounds & Mode Transparency | `3-13-autonomous-mode-yolo-bounds-mode-transparency` | done | spec-3-13-autonomous-mode-yolo-bounds-mode-transparency.md | plan `story-autonomous-mode-yolo-bounds-and-mode-transparency-plan.md` status mapped from sprint `done` |
-| 3.14 | Steering Channel Foundation, Action Policy & Evidence | `3-14-steering-channel-foundation-action-policy-evidence` | done | spec-3-14-steering-channel-foundation-action-policy-evidence.md | plan `story-steering-channel-foundation-action-policy-and-evidence-plan.md` status mapped from sprint `done` |
+| 3.13 | Autonomous Mode, YOLO Bounds & Mode Transparency | `3-13-autonomous-mode-yolo-bounds-mode-transparency` | done | spec-3-13-autonomous-mode-yolo-bounds-mode-transparency.md | plan `story-autonomous-mode-yolo-bounds-mode-transparency-plan.md` status mapped from sprint `done` |
+| 3.14 | Steering Channel Foundation, Action Policy & Evidence | `3-14-steering-channel-foundation-action-policy-evidence` | done | spec-3-14-steering-channel-foundation-action-policy-evidence.md | plan `story-steering-channel-foundation-action-policy-evidence-plan.md` status mapped from sprint `done` |
 | 3.15 | Draft Interrogation (Read-Only) | `3-15-draft-interrogation-read-only` | done | spec-3-15-draft-interrogation-read-only.md | plan `story-draft-interrogation-read-only-plan.md` status mapped from sprint `done` |
 | 3.16 | Conversational Draft Revision | `3-16-conversational-draft-revision` | done | spec-3-16-conversational-draft-revision.md | plan `story-conversational-draft-revision-plan.md` status mapped from sprint `done` |
 | 3.17 | Conversational Pipeline Steering | `3-17-conversational-pipeline-steering` | done | spec-3-17-conversational-pipeline-steering.md | plan `story-conversational-pipeline-steering-plan.md` status mapped from sprint `done` |
-| 3.18 | Standing Corrections & Durable Guidance | `3-18-standing-corrections-durable-guidance` | done | spec-3-18-standing-corrections-durable-guidance.md | plan `story-standing-corrections-and-durable-guidance-plan.md` status mapped from sprint `done` |
-| 3.19 | Epic 3 Hardening — Timeouts, Gateway Seed & Deferred Closure | `3-19-epic-3-hardening-timeouts-gateway-seed` | done | spec-3-19-epic-3-hardening-timeouts-gateway-seed.md | plan `story-epic-3-hardening-timeouts-gateway-seed-and-deferred-closure-plan.md` status mapped from sprint `done` |
+| 3.18 | Standing Corrections & Durable Guidance | `3-18-standing-corrections-durable-guidance` | done | spec-3-18-standing-corrections-durable-guidance.md | plan `story-standing-corrections-durable-guidance-plan.md` status mapped from sprint `done` |
+| 3.19 | Epic 3 Hardening — Timeouts, Gateway Seed & Deferred Closure | `3-19-epic-3-hardening-timeouts-gateway-seed` | done | spec-3-19-epic-3-hardening-timeouts-gateway-seed.md | plan `story-epic-3-hardening-timeouts-gateway-seed-deferred-closure-plan.md` status mapped from sprint `done` |
 | 3.20 | OpenRouter Provider via AI Gateway | `3-20-openrouter-provider-via-ai-gateway` | done | spec-3-20-openrouter-provider-via-ai-gateway.md | plan `story-openrouter-provider-via-ai-gateway-plan.md` status mapped from sprint `done` |
 | 3.21 | First Live Connector | `3-21-first-live-connector` | done | spec-3-21-first-live-connector.md | plan `story-first-live-connector-plan.md` status mapped from sprint `done` |
 | 3.22 | Staging ops host (`ops-build`) | `3-22-staging-ops-host` | done | spec-3-22-staging-ops-host.md | plan `story-staging-ops-host-ops-build-plan.md` status mapped from sprint `done` |

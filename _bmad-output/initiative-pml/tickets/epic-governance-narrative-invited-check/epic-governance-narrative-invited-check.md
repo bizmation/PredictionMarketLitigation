@@ -7,7 +7,7 @@ covers: [R31, R32, R33, R34, R35, R37, R39, R45]
 sources:
   - _bmad-output/initiative-pml/prd-PML-2026-06-18/prd-PML-2026-06-18.md
 companions: []
-after: [epic-governed-daily-loop-pipeline-gate-live]
+after: ["3.37"]
 hitl: false
 risk: low
 ---
@@ -31,7 +31,7 @@ Readers explore the nine-layer explainer and build journal, and corrections queu
 - R5 (parent R35): The journal supports a navigable L1→L9 series plus fault-line and bookend posts.
 - R6 (parent R37): Readers can report discrepancies from **both the main site and `ops.`**; reports create a durable, reviewable item (GitHub issues/discussions acceptable v1 channel).
 - R7 (parent R39): Donations ship at launch; ads are out of v1 pending neutrality review.
-- R8 (parent R45): FR-45
+- R8 (parent R45): Moderated feedback to a GitHub issue — reader correction/feedback forms create a durable pending submission (not a public GitHub issue yet); the operator reviews in admin and approves or rejects creating the GitHub issue; on approve, the system opens the issue in the public repo and links the issue URL and number back to the submission; on reject, the submission is closed without a GitHub issue. `[v1 — amends UX handoff direct-open behavior]`
 
 ## Constraints
 
@@ -45,7 +45,7 @@ Readers explore the nine-layer explainer and build journal, and corrections queu
 
 ## Boundaries
 
-- Deferred post-v1 items FR-5, FR-6, and FR-7 stay out of this epic.
+- Deferred post-v1 items FR-5 and FR-7 stay out of this epic. FR-6, the standalone player map, is deferred. Epic 2 does not cover R6. Its v1 footprint is FR-41, the entity ledger.
 
 ## References
 

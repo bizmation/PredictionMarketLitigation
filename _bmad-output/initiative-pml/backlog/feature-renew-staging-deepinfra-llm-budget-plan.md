@@ -9,7 +9,7 @@ review_loop_iteration: 0
 context:
   - '{project-root}/docs/llm-accounting.md'
   - '{project-root}/src/pipeline/ai/costPolicy.ts'
-ticket: renew-staging-deepinfra-llm-budget
+ticket: story-renew-staging-deepinfra-llm-budget
 baseline_revision: f531e4e9a59ff828292dc8c6d29b62724d411a57
 ---
 

@@ -65,6 +65,12 @@ Readers can see where the litigation stands, and anyone can inspect the governed
 - R37 (FR-37): Readers can report discrepancies from **both the main site and `ops.`**; reports create a durable, reviewable item (GitHub issues/discussions acceptable v1 channel).
 - R38 (FR-38): The project repository is public and discoverable from main site and `ops.`.
 - R39 (FR-39): Donations ship at launch; ads are out of v1 pending neutrality review.
+- R40 (FR-40): Rich case filtering on apex — free-text search plus filters by posture, issue tag, state, and circuit; Clear resets; list/detail stay in sync with active filters. `[v1 — elevates former FR-3 phase-in]`
+- R41 (FR-41): Entity ledger — per-platform footprint (Kalshi, Polymarket US, Robinhood, etc.): role, matter list, and links into case records. `[v1 — UX promotion of FR-6 spirit]`
+- R42 (FR-42): Issue map — interactive taxonomy visualizations (issue × posture matrix, emergence timeline, frequency strip, sunburst) that set an active issue, list matching matters, and filter the case record in sync. `[v1 — new from UX]`
+- R43 (FR-43): Apex orientation chrome — credibility strip (numbered claims + founder card + repo), masthead with CTAs/meta/"Latest developments", KPI row (matters tracked, states, appeals pending, changed in 30 days), and executive summary plain-language brief. `[v1 — new from UX]`
+- R44 (FR-44): Reader cert poll — thumbs up/down on cert plus OT term picker; results only after vote; labelled percentage bars; unscientific/not-evidence/not-market disclaimer verbatim; one vote per browser; durable tally endpoint (not localStorage-only in production). `[v1 — new from UX]`
+- R45 (FR-45): Moderated feedback to a GitHub issue — reader correction/feedback forms create a durable pending submission (not a public GitHub issue yet); the operator reviews in admin and approves or rejects creating the GitHub issue; on approve, the system opens the issue in the public repo and links the issue URL and number back to the submission; on reject, the submission is closed without a GitHub issue. `[v1 — amends UX handoff direct-open behavior]`
 - R46 (FR-46): The operator can question a pending Draft conversationally and receive grounded answers about its basis.
 - R47 (FR-47): The operator can instruct the agent to revise a pending Draft in natural language; the agent regenerates the Draft.
 - R48 (FR-48): The operator can modify source and pipeline configuration by instruction — adding a docket to Tier-1, adjusting escalation categories, changing monitoring scope.
@@ -100,44 +106,44 @@ Readers can see where the litigation stands, and anyone can inspect the governed
 
 - Decision: 2026-12-02 — Patrick approved this migration plan and said to proceed now, including in-progress and in-review specs.
 - Action item: epic 2, owner Patrick decides, agent fixes, status open: Decide unknown operational-status UX (filter chips + KPI cell) then implement
-- Action item: epic 2, owner agent, status in-progress: Break the deferred fragility family: failed-vs-empty in useCircuitData,
-- Action item: epic 2, owner Patrick decides, agent implements, status in-progress: Decide click-test harness (jsdom/testing-library vs Playwright e2e) then
-- Action item: epic 2, owner Patrick, status open: Burn down the Patrick decision backlog (donation URL, founder photo/LinkedIn,
-- Action item: epic 3, owner Patrick decides the contract; agent implements, status open: Add an unpublish path, or an explicit operator procedure, for a published
-- Action item: epic 3, owner agent, status open: Let a rejected docket id be drafted again. seenEventIds treats any draft
-- Action item: epic 3, owner agent, status open: Implement story 4.8, admin approver control help, after the Epic 4 entry
-- Action item: epic 3, owner Patrick and the engineering manager, status open: Decide whether published docket_events and the public tracker carry descriptionSource
-- Action item: epic 3, owner agent, status open: Extend isThinSourceText beyond descriptionSource recap_short_description
-- Action item: epic 3, owner agent, status open: Cite an unnumbered docket entry without a zero citationCompleteness.
-- Action item: epic 3, owner agent, status open: Allow a later full text to replace a short-description admission instead
-- Action item: epic 3, owner agent, status open: Move DescriptionSource and SHORT_DESCRIPTION_SOURCE_NOTE into one shared
-- Action item: epic 3, owner agent, status open: Reconcile epics.md story 3.38 to the user-story form and the concrete
-- Action item: epic 3, owner agent, status open: Correct epic-3-context.md so a timeout is described as retried, not failed
-- Action item: epic 3, owner agent, status open: Keep timeoutFact and the summary timeouts count when pacing stops during
+- Action item: epic 2, owner agent, status in-progress: Break the deferred fragility family: failed-vs-empty in useCircuitData, per-row parse tolerance, fetch timeout, deep-link reconciliation
+- Action item: epic 2, owner Patrick decides, agent implements, status in-progress: Decide click-test harness (jsdom/testing-library vs Playwright e2e) then cover the 7 fetch hooks + URL selection hook — decided 2026-09-11 (story 3.8 follow-up review): jsdom + @testing-library/react; harness landed with the EvidenceDetail mount test, remaining hooks to follow
+- Action item: epic 2, owner Patrick, status open: Burn down the Patrick decision backlog (donation URL, founder photo/LinkedIn, issue family column, filter-in-URL, forum filter, entity deep-link, shortName, seed cert essay, cert factor count)
+- Action item: epic 3, owner Patrick decides the contract; agent implements, status open: Add an unpublish path, or an explicit operator procedure, for a published docket_events row. Deferred to Epic 4 planning.
+- Action item: epic 3, owner agent, status open: Let a rejected docket id be drafted again. seenEventIds treats any draft outcome as seen. Deferred to Epic 4 planning.
+- Action item: epic 3, owner agent, status open: Implement story 4.8, admin approver control help, after the Epic 4 entry gate. The story stays backlog; this retrospective does not start it.
+- Action item: epic 3, owner Patrick and the engineering manager, status open: Decide whether published docket_events and the public tracker carry descriptionSource or another thin-text label. Deferred to Epic 4 planning.
+- Action item: epic 3, owner agent, status open: Extend isThinSourceText beyond descriptionSource recap_short_description so a one-line recap_description cannot skip the thin-text block.
+- Action item: epic 3, owner agent, status open: Cite an unnumbered docket entry without a zero citationCompleteness. Furcolo is the example.
+- Action item: epic 3, owner agent, status open: Allow a later full text to replace a short-description admission instead of id-deduping it forever.
+- Action item: epic 3, owner agent, status open: Move DescriptionSource and SHORT_DESCRIPTION_SOURCE_NOTE into one shared module.
+- Action item: epic 3, owner agent, status open: Reconcile epics.md story 3.38 to the user-story form and the concrete pace limits (15 s spacing, 3 attempts, 6-minute wait, 8-minute poll).
+- Action item: epic 3, owner agent, status open: Correct epic-3-context.md so a timeout is described as retried, not failed on the first response.
+- Action item: epic 3, owner agent, status open: Keep timeoutFact and the summary timeouts count when pacing stops during a timeout retry.
 - Action item: epic 3, owner agent, status open: Add runId to the courtlistener_request_timeout log.
 - Action item: epic 3, owner agent, status open: Bound a CourtListener body that stalls after the headers.
 - Action item: epic 3, owner agent, status open: Read the first-fetch calendar date once per Run.
 - Action item: epic 3, owner agent, status open: Count an already-stored entry as seen when it is also before the cutoff.
-- Action item: epic 3, owner Patrick decides the policy; agent implements, status open: Specify the delayed-arrival policy (R13), including first-fetch backfill
-- Action item: epic 3, owner agent, status open: Add a scrubbed authenticated CourtListener docket-entries fixture with
-- Action item: epic 3, owner agent, status open: Treat attachment_number arriving as a numeric string as an attachment,
-- Action item: epic 3, owner agent, status open: Scrub a CourtListener error body that echoes the token in a non-exact
-- Action item: epic 3, owner Patrick supplies the billing export; agent maps it, status open: Reconcile DeepInfra actual charges for run-20261010-0005 onto reportedCostUsd.
-- Action item: epic 3, owner Patrick, status open: Pointer only: renew the staging DeepInfra budget at $1 for 7 days on
-- Action item: epic 3, owner Patrick decides the scope; agent implements the message, status open: Distinguish a period-issue refusal from a budget refusal, and decide
-- Action item: epic 3, owner agent; Patrick decides the terminal rule, status open: Stop a failed revise from stranding a NULL-eval child, and decide whether
-- Action item: epic 3, owner agent, status open: Bound DeepInfra error-body reads, reject an empty or four-character account
-- Action item: epic 3, owner agent, status open: Size STEERING_POST_TIMEOUT_MS for catalog preflight plus prepare plus
-- Action item: epic 3, owner agent, status open: Reject non-integer and over-large max_tokens, reject a non-scalar priority
-- Action item: epic 3, owner agent, status open: Fix DeepInfra release evidence: keep every attempt aigLogId, do not mark
-- Action item: epic 3, owner agent, status open: Send the catalog User-Agent and redirect manual on the OpenRouter endpoints
-- Action item: epic 3, owner agent, status open: Alias currentHeadSql inside UPDATE drafts so the CTE does not shadow
-- Action item: epic 3, owner agent, status open: Tighten the awaiting-run reject route: unknown outcome on a bad 2xx body,
-- Action item: epic 3, owner agent, status open: Finish the admin reconcile follow-ups from the #71 review: stable requestId,
-- Action item: epic 3, owner agent, status open: Assert the provider_call_failed warn in the 120 s abort test, and stub
-- Action item: epic 3, owner agent, status open: Start the gateway seed budget test from a non-default budget and version,
+- Action item: epic 3, owner Patrick decides the policy; agent implements, status open: Specify the delayed-arrival policy (R13), including first-fetch backfill and a skipped entry that a later-dated sibling publishes past.
+- Action item: epic 3, owner agent, status open: Add a scrubbed authenticated CourtListener docket-entries fixture with recap_documents__ nested keys.
+- Action item: epic 3, owner agent, status open: Treat attachment_number arriving as a numeric string as an attachment, not the main document.
+- Action item: epic 3, owner agent, status open: Scrub a CourtListener error body that echoes the token in a non-exact form.
+- Action item: epic 3, owner Patrick supplies the billing export; agent maps it, status open: Reconcile DeepInfra actual charges for run-20261010-0005 onto reportedCostUsd. Waits on Patrick's billing export.
+- Action item: epic 3, owner Patrick, status open: Pointer only: renew the staging DeepInfra budget at $1 for 7 days on deepseek-ai/DeepSeek-V4-Flash. Handled in a separate pull request. Not implemented by this retrospective.
+- Action item: epic 3, owner Patrick decides the scope; agent implements the message, status open: Distinguish a period-issue refusal from a budget refusal, and decide whether one open issue blocks every Run in the period.
+- Action item: epic 3, owner agent; Patrick decides the terminal rule, status open: Stop a failed revise from stranding a NULL-eval child, and decide whether a failed child is terminal (R14).
+- Action item: epic 3, owner agent, status open: Bound DeepInfra error-body reads, reject an empty or four-character account id, and share the path-mask helper.
+- Action item: epic 3, owner agent, status open: Size STEERING_POST_TIMEOUT_MS for catalog preflight plus prepare plus two chats, and scale the draft-and-review step timeout with draftCount.
+- Action item: epic 3, owner agent, status open: Reject non-integer and over-large max_tokens, reject a non-scalar priority or flex value, skip an unparseable span in lastJsonObject, and record a tool denial when a DeepInfra reply is prose or a think tag.
+- Action item: epic 3, owner agent, status open: Fix DeepInfra release evidence: keep every attempt aigLogId, do not mark an abort during backoff as uncertain, and log a later-attempt success at info.
+- Action item: epic 3, owner agent, status open: Send the catalog User-Agent and redirect manual on the OpenRouter endpoints fetch.
+- Action item: epic 3, owner agent, status open: Alias currentHeadSql inside UPDATE drafts so the CTE does not shadow the table.
+- Action item: epic 3, owner agent, status open: Tighten the awaiting-run reject route: unknown outcome on a bad 2xx body, positive-integer rejectedCount, and a test that an unauthenticated caller is refused before the body is parsed.
+- Action item: epic 3, owner agent, status open: Finish the admin reconcile follow-ups from the #71 review: stable requestId, form persistence, schema-derived validation, timeout copy, aria, docs/llm-accounting.md, parallel loop GET, and a version schema.
+- Action item: epic 3, owner agent, status open: Assert the provider_call_failed warn in the 120 s abort test, and stub an opaque redirect with a runtime response.
+- Action item: epic 3, owner agent, status open: Start the gateway seed budget test from a non-default budget and version, and pass the fixture rate into the 19-cent bound test.
 - Action item: epic 3, owner agent, with the next connector, status open: Pass an AbortSignal into SourceCheck so withDeadline can cancel the fetch.
-- Action item: epic 3, owner agent, status open: Mount-test the PendingDrafts and RunLog hung-GET empty state, and pin
-- Action item: epic 3, owner agent, status open: Close the story 3.28 leftovers: concurrent guardrail receipts, revision
+- Action item: epic 3, owner agent, status open: Mount-test the PendingDrafts and RunLog hung-GET empty state, and pin migration 0017 idempotence by re-applying the migration text.
+- Action item: epic 3, owner agent, status open: Close the story 3.28 leftovers: concurrent guardrail receipts, revision offered on a stopped Run, and a readiness-query benchmark.
 - Action item: epic 3, owner agent, status open: Reconcile epics.md story 3.36 so the acceptance model is deepseek-ai/DeepSeek-V4-Flash.
-- Parked: FR-5, FR-6, and FR-7 are deferred post-v1 on the coverage map and have no epic entry.
+- Parked: FR-5, FR-6, and FR-7 stay deferred post-v1. FR-6 is not an Epic 2 requirement. Its v1 footprint is FR-41, the entity ledger, which Epic 2 covers as R41.

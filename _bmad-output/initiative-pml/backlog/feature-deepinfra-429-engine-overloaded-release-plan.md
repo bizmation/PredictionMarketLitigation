@@ -9,7 +9,7 @@ review_loop_iteration: 0
 context:
   - '{project-root}/docs/llm-accounting.md'
   - '{project-root}/docs/deepinfra-runbook.md'
-ticket: deepinfra-429-engine-overloaded-release
+ticket: story-deepinfra-429-engine-overloaded-release
 baseline_revision: 5fe0af38b248e6fea1a5bbd737e06579b4c06b42
 ---
 

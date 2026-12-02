@@ -2,9 +2,9 @@
 
 ---
 epic: 3
-date: 2026-09-24
+date: 2026-10-11
 original_date: 2026-09-22
-verdict: rejected
+verdict: accepted-with-open-items
 criteria: declared
 headless: false
 ---

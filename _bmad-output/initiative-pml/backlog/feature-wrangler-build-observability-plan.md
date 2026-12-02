@@ -10,7 +10,7 @@ context:
   - '{project-root}/_bmad-output/initiative-pml/architecture/architecture.md'
 warnings: []
 deferred: []
-ticket: wrangler-build-observability
+ticket: story-wrangler-build-observability
 ---
 
 <intent-contract>

@@ -7,7 +7,7 @@ route: 'dispatch'
 baseline_commit: '450d45659948e353323c41d9e2dbaf75563ea345'
 review_loop_iteration: 0
 context: []
-ticket: courtlistener-recap-short-description-fallback
+ticket: story-courtlistener-recap-short-description-fallback
 baseline_revision: 450d45659948e353323c41d9e2dbaf75563ea345
 ---
 

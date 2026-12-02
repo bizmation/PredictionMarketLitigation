@@ -8,7 +8,7 @@ baseline_commit: 'f002b1edd61a5387e89e5899ecb43f61e8277ea8'
 review_loop_iteration: 0
 context:
   - '{project-root}/_bmad-output/initiative-pml/backlog/feature-deepinfra-preflight-diagnostics-and-first-fetch-window-plan.md'
-ticket: deepinfra-fetch-redirect-manual
+ticket: story-deepinfra-fetch-redirect-manual
 baseline_revision: f002b1edd61a5387e89e5899ecb43f61e8277ea8
 ---
 

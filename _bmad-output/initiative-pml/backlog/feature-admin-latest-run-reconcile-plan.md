@@ -11,7 +11,7 @@ context:
 warnings:
   - oversized
 deferred: []
-ticket: admin-latest-run-reconcile
+ticket: story-admin-latest-run-reconcile
 ---
 
 <intent-contract>
