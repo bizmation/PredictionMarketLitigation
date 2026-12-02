@@ -12,6 +12,11 @@ verify = """
 **And** the explainer is not a primary apex nav destination; apex may only link to it
 **And** Earth-layer visual identity (Core / Mantle / Crust) is evident
 """
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-1-interactive-nine-layer-explainer"
 refine = false
 
 [[entry]]
@@ -26,6 +31,11 @@ verify = """
 **And** hooks deep-link into `ops.` Evidence / mode transparency surfaces
 **And** missing/zero states use EmptyState patterns (never look like “all green” by omission)
 """
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-2-explainer-live-status-hooks"
 refine = false
 
 [[entry]]
@@ -42,6 +52,11 @@ verify = """
 **And** soft length discipline ~1,000 words is documented (not necessarily hard-blocked)
 **And** missing layer posts are allowed at launch; series structure still renders
 """
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-3-build-journal-list-posts-on-ops"
 refine = false
 
 [[entry]]
@@ -56,6 +71,11 @@ verify = """
 **And** fault-line posts can reference a specific failed guardrail, rejection, budget stop, or disagreement flag
 **And** posts without attachments still render cleanly
 """
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-4-evidence-linked-journal-posts"
 refine = false
 
 [[entry]]
@@ -73,6 +93,11 @@ verify = """
 **And** forms are available from both apex and `ops.`
 **And** no reader account is required
 """
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-5-correction-feedback-form-queued"
 refine = false
 
 [[entry]]
@@ -91,6 +116,11 @@ verify = """
 **And** the operator can mark a correction **resolved**; when the resolution changed published content (via the Approval Gate), the affected F1 surface’s last-updated and lineage reflect the fix, and the submission records the linked change (FR37 — readiness M4/G4)
 **And** unauthenticated users cannot moderate
 """
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-6-admin-feedback-moderation-github-issue"
 refine = false
 
 [[entry]]
@@ -107,6 +137,11 @@ verify = """
 **And** apex ↔ `ops.` discoverability links are clear; IA split remains (no second full dashboard on apex)
 **And** “Powered by Bizmation” (or equivalent) and not-legal-advice / AI-governed disclosures remain visible on F1 (FR36)
 """
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-7-trust-closure-donations-repo-cross-links"
 refine = false
 
 [[entry]]
@@ -154,4 +189,9 @@ verify = """
 
 **And** tests cover every control listed in AC — Control help, including Mark private, for the four facts, on hover and on keyboard focus. They also cover the A/E/R focus exception, the approve and reject confirmation identity, and AC — Mark private before submit (a public reject that was clearly labeled public before submit, and an explicitly private reject). Tests do not call a paid provider, staging, or production, and they do not change the entry 101 publication or the five `dev` rejects. A paid or unpaid claim with no code path in this story is an implementation-time check, not a locked assertion.
 """
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-8-admin-approver-control-help"
 refine = false

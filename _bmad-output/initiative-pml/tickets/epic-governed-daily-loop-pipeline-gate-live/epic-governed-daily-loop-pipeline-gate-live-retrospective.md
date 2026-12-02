@@ -13,7 +13,7 @@ headless: false
 
 Resumed 2026-09-24. The latest reassessment is appended below; original findings
 remain historical evidence. Current acceptance is **rejected**, based on the reassessment against
-5821605 and the deployed staging host below.
+5821605 and the deployed staging host below. Superseded by the 2026-10-11 section below, whose verdict is **accepted-with-open-items**.
 
 ## Epic summary
 

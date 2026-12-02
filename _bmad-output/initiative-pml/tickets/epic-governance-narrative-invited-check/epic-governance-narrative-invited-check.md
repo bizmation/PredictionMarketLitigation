@@ -45,7 +45,7 @@ Readers explore the nine-layer explainer and build journal, and corrections queu
 
 ## Boundaries
 
-- Deferred post-v1 items FR-5 and FR-7 stay out of this epic. FR-6, the standalone player map, is deferred. Epic 2 does not cover R6. Its v1 footprint is FR-41, the entity ledger.
+- Deferred post-v1 items FR-5 and FR-7 stay out of this epic. FR-6 (key players), the standalone player map, is deferred. Its v1 footprint is FR-41, the entity ledger.
 
 ## References
 

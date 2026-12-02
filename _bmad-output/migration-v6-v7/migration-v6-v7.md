@@ -102,7 +102,7 @@ Story `3.39` has two records added in the same commit `3cdf9dd5459d8e43bdbfc51ef
 | 2.9 | Reader Cert Poll & Tally API | `2-9-reader-cert-poll-tally-api` | done | 2-9-reader-cert-poll-tally-api.md | plan `story-reader-cert-poll-tally-api-plan.md` status mapped from sprint `done` |
 | 2.10 | Trust Furniture, Donations & ops. Handoff | `2-10-trust-furniture-donations-ops-handoff` | done | 2-10-trust-furniture-donations-ops-handoff.md | plan `story-trust-furniture-donations-ops-handoff-plan.md` status mapped from sprint `done` |
 | 3.1 | Run, Draft & Evidence Data Model | `3-1-run-draft-evidence-data-model` | done | spec-3-1-run-draft-evidence-data-model.md | plan `story-run-draft-evidence-data-model-plan.md` status mapped from sprint `done` |
-| 3.2 | AI Gateway, Budget Envelope & Role→Model Config | `3-2-ai-gateway-budget-envelope-role-model-config` | done | spec-3-2-ai-gateway-budget-envelope-role-model-config.md | plan `story-ai-gateway-budget-envelope-and-role-model-config-plan.md` status mapped from sprint `done` |
+| 3.2 | AI Gateway, Budget Envelope & Role→Model Config | `3-2-ai-gateway-budget-envelope-role-model-config` | done | spec-3-2-ai-gateway-budget-envelope-role-model-config.md | plan `story-ai-gateway-budget-envelope-rolemodel-config-plan.md` status mapped from sprint `done` |
 | 3.3 | Daily Run Workflow & Empty Runs | `3-3-daily-run-workflow-empty-runs` | done | spec-3-3-daily-run-workflow-empty-runs.md | plan `story-daily-run-workflow-empty-runs-plan.md` status mapped from sprint `done` |
 | 3.4 | Source Monitoring & Draft Packaging | `3-4-source-monitoring-draft-packaging` | done | spec-3-4-source-monitoring-draft-packaging.md | plan `story-source-monitoring-draft-packaging-plan.md` status mapped from sprint `done` |
 | 3.5 | Drafter, Reviewer & Disagreement Flag | `3-5-drafter-reviewer-disagreement-flag` | done | spec-3-5-drafter-reviewer-disagreement-flag.md | plan `story-drafter-reviewer-disagreement-flag-plan.md` status mapped from sprint `done` |
@@ -185,7 +185,7 @@ These `spec-<slug>.md` files have no epic and story number. The migration writes
 
 ## Configuration
 
-On approval, write `active_initiative = "initiative-pml"` under `[core]` in `_bmad/custom/config.user.toml`. Do not change `output_folder`. Do not edit `planning_artifacts` or `implementation_artifacts`.
+On approval, write `active_initiative = "initiative-pml"` under `[core]` in `_bmad/custom/config.toml`. Do not change `output_folder`. Do not edit `planning_artifacts` or `implementation_artifacts`.
 
 ## Repository
 

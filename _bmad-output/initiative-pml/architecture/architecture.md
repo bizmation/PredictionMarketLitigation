@@ -741,7 +741,7 @@ Recorded after the UX design handoff and `epics.md` promoted additional v1 scope
 
 ## Epic 3 corrective invariants — approved 2026-09-24
 
-This amendment governs data consistency, the central gateway, and Workflow execution. It specifies required behavior for stories 3.27–3.34; it does not assert the fixes are deployed. See [the approved proposal](sprint-change-proposal-2026-09-24.md).
+This amendment governs data consistency, the central gateway, and Workflow execution. It specifies required behavior for stories 3.27–3.34; it does not assert the fixes are deployed. See [the approved proposal](../sprint-change-proposal-2026-09-24.md).
 
 Approval and revision changes must share an atomic eligibility boundary. Every accepted field update compares its expected previous value at publication. A decided Draft is immutable. Paid dispatch requires durable bounded reservation; settlement and public totals share an authoritative accounting source. Unknown paid outcomes retain conservative liability until reconciled. Workflow replay recovers persisted Run artifacts and consumes pinned configuration. All Run origins share active-date admission. Connector credentials are attached only after validating the destination, including redirects.
 
@@ -766,7 +766,7 @@ flowchart TD
 
 ### Steering reconciliation — story 3.26
 
-[August 9 §4.6](sprint-change-proposal-2026-08-09.md#46-architecture-updates) is the approved steering architecture amendment. Canonical requirements are now F9/FR46–50 in the PRD and stories 3.14–3.18 in epics.md; UX B8/C4 define public projection and the private composer. Steward requests may affect Drafts, pipeline config and standing guidance only through validated application handlers; they never grant a live-F1 publish tool or permission to change governance controls. Influence must remain attributable through steering Evidence. The illustrative role→model JSON above predates the steering role; operational configuration includes steward (3.14/3.19/3.20), and illustrative model names are not current deployment pins.
+[August 9 §4.6](../sprint-change-proposal-2026-08-09.md#46-architecture-updates) is the approved steering architecture amendment. Canonical requirements are now F9/FR46–50 in the PRD and stories 3.14–3.18 in epics.md; UX B8/C4 define public projection and the private composer. Steward requests may affect Drafts, pipeline config and standing guidance only through validated application handlers; they never grant a live-F1 publish tool or permission to change governance controls. Influence must remain attributable through steering Evidence. The illustrative role→model JSON above predates the steering role; operational configuration includes steward (3.14/3.19/3.20), and illustrative model names are not current deployment pins.
 
 Status vocabulary is `awaiting`, `stopped`, and `run.stopped`; earlier `awaiting-approval`/`run.budget_stopped` examples are historical sketches, not schema authority. September 17 accepted global model-config version auditing in place of per-Run `gateway.config_changed` Evidence; pipeline steering still emits `config.steered`. Required corrective invariants above remain outstanding until their owning stories pass.
 

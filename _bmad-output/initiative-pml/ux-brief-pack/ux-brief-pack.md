@@ -238,7 +238,7 @@ Complementary disclosure that Runs/Drafts are AI-produced and gate-controlled; c
 
 #### B8. Public steering projection `[v1]` — FR-50
 
-Source: [approved August 9 proposal §4.7](sprint-change-proposal-2026-08-09.md#47-ux-brief-pack-updates).
+Source: [approved August 9 proposal §4.7](../sprint-change-proposal-2026-08-09.md#47-ux-brief-pack-updates).
 
 No-login view of steering turns attached to their Run and Draft. Renders the revision chain original → revisions → approved. Turns appear as they are submitted (turn-granular, not token-streamed); a live Run's steering view may poll. Privately-marked content shows a redaction placeholder that still displays timestamp, actor, and the effect on the Draft. Needs a designed empty state: most Runs will have no steering at all, and "nobody had to intervene" must read as a healthy, first-class state rather than missing data.
 
@@ -263,7 +263,7 @@ Every published item labeled **human-approved** or **agent-approved** on the pub
 
 #### C4. Operator steering panel `[v1]` — FR-46–49
 
-Source: [approved August 9 proposal §4.7](sprint-change-proposal-2026-08-09.md#47-ux-brief-pack-updates).
+Source: [approved August 9 proposal §4.7](../sprint-change-proposal-2026-08-09.md#47-ux-brief-pack-updates).
 
 Authenticated conversational panel on the selected Draft inside the approval queue. Must preserve queue keyboard parity (J/K/A/E/R plus a steering binding). Shows the Draft revision chain with the instruction that caused each revision. **Implementation refinement:** [3.15 frozen boundaries](../tickets/epic-governed-daily-loop-pipeline-gate-live/tickets/story-draft-interrogation-read-only-plan.md) retain J/K/A/E/R and inline steering without adding a new hotkey; the earlier extra-binding request is preserved here as source history, not a claim that it exists. Refusals (governance controls out of reach) render as calm, explanatory states — not errors.
 
@@ -382,7 +382,7 @@ If this pack conflicts with the PRD, **the PRD wins**. Architecture stack choice
 
 ## Epic 3 corrective states — approved 2026-09-24
 
-Applies to B1/B2 Run and Evidence, B3 pending Drafts, C1 review queue, and the apex masthead. See [the approved proposal](sprint-change-proposal-2026-09-24.md). These states are acceptance requirements for the corrective stories, not a statement of current implementation.
+Applies to B1/B2 Run and Evidence, B3 pending Drafts, C1 review queue, and the apex masthead. See [the approved proposal](../sprint-change-proposal-2026-09-24.md). These states are acceptance requirements for the corrective stories, not a statement of current implementation.
 
 Evaluation in progress is visible and decision controls are unavailable until the server reports eligibility. Completed explicit evals_not_run shows its reason and permits authorized human review. Stale or superseded decisions explain the conflict, offer refresh, and preserve unsent edits. Cost projections distinguish reserved/estimated liability from recorded spend. Pending count shares its source with the pending band and represents loading, error and stale states without asserting zero.
 
