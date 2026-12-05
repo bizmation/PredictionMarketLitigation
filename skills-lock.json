@@ -204,64 +204,73 @@
       "sourceType": "github"
     },
     "bmad-tea": {
-      "commit": "177da118c1764a0cb6801ce56d5efe95384c5255",
+      "commit": "577db4b51d481ee6964c524a15a6e07e9932a39e",
       "computedHash": "7091d013def012be0898af14601e98c3bb1ad61f01707d9442747a561d2c539f",
+      "ref": "v4.9.1",
       "skillPath": "skills/bmad-tea/SKILL.md",
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
       "sourceType": "github"
     },
     "bmad-tea-automate": {
-      "commit": "177da118c1764a0cb6801ce56d5efe95384c5255",
+      "commit": "577db4b51d481ee6964c524a15a6e07e9932a39e",
       "computedHash": "a7f56c0062f26df8c48e4d2eef13087e6a25e963b98a5d2f39265419ada06d49",
+      "ref": "v4.9.1",
       "skillPath": "skills/bmad-tea-automate/SKILL.md",
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
       "sourceType": "github"
     },
     "bmad-tea-evaluate": {
-      "commit": "177da118c1764a0cb6801ce56d5efe95384c5255",
-      "computedHash": "a6e80e6b5100082c499ffbd804b88703e84535f63f6ea0b526ce0fb99b13710a",
+      "commit": "577db4b51d481ee6964c524a15a6e07e9932a39e",
+      "computedHash": "08fdd3983f706fe8a5829f07a8c87442809381fe9cdccbc52ea841c7576568b2",
+      "ref": "v4.9.1",
       "skillPath": "skills/bmad-tea-evaluate/SKILL.md",
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
       "sourceType": "github"
     },
     "bmad-tea-framework": {
-      "commit": "177da118c1764a0cb6801ce56d5efe95384c5255",
+      "commit": "577db4b51d481ee6964c524a15a6e07e9932a39e",
       "computedHash": "095354eaf393b30f93f1416ef9fcf987d13e5abccdb34ebc898fc56018790b6e",
+      "ref": "v4.9.1",
       "skillPath": "skills/bmad-tea-framework/SKILL.md",
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
       "sourceType": "github"
     },
     "bmad-tea-nfr": {
-      "commit": "177da118c1764a0cb6801ce56d5efe95384c5255",
+      "commit": "577db4b51d481ee6964c524a15a6e07e9932a39e",
       "computedHash": "f7cc468f8110ae612b1198f096708c26265a241b644e7caa460e80016920dbea",
+      "ref": "v4.9.1",
       "skillPath": "skills/bmad-tea-nfr/SKILL.md",
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
       "sourceType": "github"
     },
     "bmad-tea-teach-me-testing": {
-      "commit": "177da118c1764a0cb6801ce56d5efe95384c5255",
+      "commit": "577db4b51d481ee6964c524a15a6e07e9932a39e",
       "computedHash": "01d5c66e599fbf119be4a3d8fc2f5219eb360a221315de569f822b7bfb4cb7ac",
+      "ref": "v4.9.1",
       "skillPath": "skills/bmad-tea-teach-me-testing/SKILL.md",
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
       "sourceType": "github"
     },
     "bmad-tea-test-design": {
-      "commit": "177da118c1764a0cb6801ce56d5efe95384c5255",
+      "commit": "577db4b51d481ee6964c524a15a6e07e9932a39e",
       "computedHash": "881887858fc854a0f8360a99c7b6f6a32bc99a72cc00d946cb40e0d8e24963ea",
+      "ref": "v4.9.1",
       "skillPath": "skills/bmad-tea-test-design/SKILL.md",
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
       "sourceType": "github"
     },
     "bmad-tea-test-review": {
-      "commit": "177da118c1764a0cb6801ce56d5efe95384c5255",
+      "commit": "577db4b51d481ee6964c524a15a6e07e9932a39e",
       "computedHash": "828e5347a537c7259160158a755fc3536f2e4e85328e09083ecf0cacd77f6c45",
+      "ref": "v4.9.1",
       "skillPath": "skills/bmad-tea-test-review/SKILL.md",
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
       "sourceType": "github"
     },
     "bmad-tea-trace": {
-      "commit": "177da118c1764a0cb6801ce56d5efe95384c5255",
+      "commit": "577db4b51d481ee6964c524a15a6e07e9932a39e",
       "computedHash": "886de6b0f2e52926284117e829305f7b6cbf3e837dfc46e006c1d494a74cb597",
+      "ref": "v4.9.1",
       "skillPath": "skills/bmad-tea-trace/SKILL.md",
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
       "sourceType": "github"
@@ -302,8 +311,9 @@
       "sourceType": "github"
     },
     "bmod-tea": {
-      "commit": "177da118c1764a0cb6801ce56d5efe95384c5255",
-      "computedHash": "9677a348ad895038e9968a404a14ac80d82f487127e073fca18b061bac7ef903",
+      "commit": "577db4b51d481ee6964c524a15a6e07e9932a39e",
+      "computedHash": "71b4a199fa28a49aa2e7fc8b2d01c86bdb793db91a91e4103aadeeb8e08e98c8",
+      "ref": "v4.9.1",
       "skillPath": "skills/bmod-tea/SKILL.md",
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
       "sourceType": "github"
