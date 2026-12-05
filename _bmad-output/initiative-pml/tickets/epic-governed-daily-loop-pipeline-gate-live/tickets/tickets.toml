@@ -506,22 +506,37 @@ v6_key = "3-39-wire-seeded-cftc-scotus-and-legal-news-sources"
 refine = true
 
 [[entry]]
+id = 41
+type = "story"
+title = "Give each source check its own workflow step"
+description = "Each source check in a daily Run runs as its own workflow step, with its own timeout and retries, and one check's time no longer spends the step budget of the others. Story 3.40 adds further sources onto those steps."
+verify = "**Given** the four seeded sources inside a daily Run\n**When** the Run packages those sources\n**Then** each source check is its own workflow step with its own timeout and retries\n**And** one check's timeout does not consume another check's step budget\n**And** the Run is still a single record that finishes empty, awaiting, or failed under the existing rules\n**And** CourtListener, CFTC press, SCOTUS docket, and Legal news leads are still consulted, or skipped with a scrubbed access reason\n**And** this story does not deploy, call staging or production, or make a paid model call"
+covers = ["R2", "R15"]
+after = [39]
+hitl = false
+risk = "low" # A wrong split stays inside the existing daily Run and does not change what is published.
+notes = ["R2 and R15 parts are in the epic Notes Decision dated 2026-12-02."]
+refine = true
+
+[[entry]]
 id = 40
 type = "story"
 title = "Add further web and publication sources"
-description = "Web and publication sources beyond the four seeded names are monitored, and Tier-2 leads are not limited to the single Legal news leads row."
+description = "Web and publication sources beyond the four seeded names are monitored on the per-source workflow steps, and Tier-2 leads are not limited to the single Legal news leads row."
 verify = """
 **Given** a list Patrick has named, each item with a display name, https URL, and tier
-**When** that list is added to `poll_sources`
+**When** that list is added
 **Then** each named source is consulted on a Run, or skipped with a scrubbed access reason other than `not wired`
 **And** a web or publication lead that is not itself a primary document is Tier-2
 **And** a Tier-2-only Draft stays ineligible for agent auto-approval (FR-9, FR-17)
 **And** no URL is added that Patrick did not name
 **And** this story does not deploy, call staging or production, or make a paid model call until a later approved story says so
 """
-covers = ["R9", "R17"]
-after = [39]
+covers = ["R2", "R10"]
+after = [41]
 hitl = false
-risk = "low"
+risk = "low" # It only monitors sources Patrick names and does not publish.
+unknown = "Which web and publication sources has Patrick named, each with a display name, https URL, and tier?"
+notes = ["R2 and R10 parts are in the epic Notes Decision dated 2026-12-02."]
 v6_key = "3-40-add-further-web-and-publication-sources"
 refine = false
