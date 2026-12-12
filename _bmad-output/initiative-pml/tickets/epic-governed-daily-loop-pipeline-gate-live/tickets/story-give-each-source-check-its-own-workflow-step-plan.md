@@ -24,9 +24,11 @@ context:
 
 **Approach:** Poll each snapshotted source in its own workflow step, in snapshot order, with retries limit 0 and a timeout above that check's existing poll deadline. The Run stays one record. `draft-and-review` stays a later step and does not run when there are zero Drafts.
 
+**Decision:** Each source step uses a timeout of 10 minutes.
+
 ## Boundaries & Constraints
 
-**Always:** Steps follow snapshot order. Each source step uses retries limit 0 (one attempt) and `delay: 0`. Its timeout is above that check's poll deadline and at most 30 minutes. `DeadlineError` stays a timeout skip. Any other check throw stays a scrubbed `run.failed` `{ reason: "error" }` inside the step. Timeout, access, scrubbed failed, and `run.failed` count as source failures. `not wired` does not. Drafts finish `awaiting` even when another source failed. Zero Drafts plus a source failure finish `failed`. Zero Drafts and no source failure finish `empty`. CourtListener, CFTC press, and SCOTUS docket stay Tier-1. Legal news leads stays Tier-2. Consulted and skipped sources, with reasons, stay on the Run.
+**Always:** Steps follow snapshot order. Each source step uses retries limit 0 (one attempt), `delay: 0`, and timeout `"10 minutes"`. `DeadlineError` stays a timeout skip. Any other check throw stays a scrubbed `run.failed` `{ reason: "error" }` inside the step. Timeout, access, scrubbed failed, and `run.failed` count as source failures. `not wired` does not. Drafts finish `awaiting` even when another source failed. Zero Drafts plus a source failure finish `failed`. Zero Drafts and no source failure finish `empty`. CourtListener, CFTC press, and SCOTUS docket stay Tier-1. Legal news leads stays Tier-2. Consulted and skipped sources, with reasons, stay on the Run.
 
 **Never:** Do not deploy, call staging or production, or make a paid model call. Do not add a queue. Do not add a source; Story 3.40 does that. Do not change CourtListener pacing or fail-on-first. Do not emit Drafts or write tracker rows from CFTC press, SCOTUS docket, or Legal news leads. Do not change poll deadlines or `CONNECTOR_TIMEOUT_MS`. Do not change the snapshot or the Run id. Do not run `draft-and-review` with zero Drafts. Do not let a check error escape its step. Do not call `step.sleep`. Do not create a second Draft.
 
@@ -34,7 +36,7 @@ context:
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
-| Four seeded sources | CourtListener, CFTC press, SCOTUS docket, Legal news leads | One step each, in that order, retries limit 0, timeout above that poll | Later steps still run |
+| Four seeded sources | CourtListener, CFTC press, SCOTUS docket, Legal news leads | One step each, in that order, retries limit 0, timeout `"10 minutes"` | Later steps still run |
 | Poll deadline | One check hits its `pollTimeoutMs` | That source skips `timeout`; siblings keep their own timeouts | `DeadlineError` stays in the step |
 | Thrown check | One check throws | Scrubbed `run.failed` for that source; siblings run | The throw stays in the step |
 | Drafts and a failure | One Draft, another source fails | One Run, status `awaiting` | The failure stays on the Run |
@@ -44,13 +46,6 @@ context:
 | Replay | Same instance | Same Run id; a cached step does not call the check; no second Draft | First observation wins |
 
 </frozen-after-approval>
-
-## Open Questions
-
-1. **What timeout does each source step use?** The story requires a timeout above that check's existing poll deadline and does not name the duration. CourtListener's poll is 8 minutes (`480_000` ms). Each seeded page's poll is 20 seconds. A name with no `pollTimeoutMs` uses the 60-second connector deadline. A custom Workflow step timeout must be 30 minutes or less. The platform default, when no retry config is passed, is 10 minutes.
-   - **10 minutes on every source step.** The current default ceiling. Above 8 minutes, 20 seconds, and 60 seconds. Each source gets the budget the shared step has today, and one check can no longer spend it for the others.
-   - **One duration per check, just above that check's poll.** CourtListener above 8 minutes, each seeded page above 20 seconds, and a name with no check above 60 seconds. The story does not say the margin. Zero margin lets the step timeout race the poll deadline.
-   - **30 minutes on every source step.** The longest custom timeout the platform allows, above every current poll. A check that misses its poll deadline can occupy the step until that cap.
 
 ## Code Map
 
@@ -96,7 +91,7 @@ finish-sources      # ack draft counts sum to 0
 draft-and-review    # that sum is greater than 0
 ```
 
-`finish-sources` only runs today's zero-Draft `afterPackaging`. It is not a source step. With no retry config, Workflows default to retries limit 5 and timeout `"10 minutes"` ([Sleeping and retrying](https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/)). Custom timeouts must be 30 minutes or less ([Rules of Workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/)). `env.d.ts` `WorkflowStepConfig` has optional `timeout` as `` `${number} ${unit}` `` or a number. `draft-and-review` already passes retries and timeout together. The duration is the open question. Do not choose it in code before it is in Boundaries.
+`finish-sources` only runs today's zero-Draft `afterPackaging`. It is not a source step. With no retry config, Workflows default to retries limit 5 and timeout `"10 minutes"` ([Sleeping and retrying](https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/)). Custom timeouts must be 30 minutes or less ([Rules of Workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/)). `env.d.ts` `WorkflowStepConfig` has optional `timeout` as `` `${number} ${unit}` `` or a number. `draft-and-review` already passes retries and timeout together. Each source step passes `{ retries: { limit: 0, delay: 0 }, timeout: "10 minutes" }`.
 
 ## Verification
 
